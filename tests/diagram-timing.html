@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>SVG 재생 타이밍 검사</title>
+<pre id="result" aria-live="polite">검사 중…</pre>
+<iframe id="viewer" title="검사 중인 SVG" height="844" tabindex="-1" style="position:absolute;left:-2000px;border:0"></iframe>
+<script type="module">
+  // [시작, 끝] 구간은 양 끝을 포함해 60fps의 모든 프레임을 확인한다.
+  const scenes = {
+    "service-flow": {
+      "story-home": [
+        [[110, 175], ".result-panel > .before", "읽기"], [192, ".party-picker .press", "눌림"],
+        [[225, 340], ".result-panel .arrive", "읽기"], [365, ".result-panel .press .after", "보임"]
+      ],
+      "story-conversation": [
+        [130, ".utterance .during", "보임"], [155, ".result-panel", "숨김"], [185, ".utterance .during", "숨김"],
+        [[213, 315], ".result-panel .ja", "읽기"], [[213, 315], ".result-panel .press", "대기"], [330, ".result-panel .press", "눌림"]
+      ],
+      "story-languages": [
+        [82, "tspan:last-child", "숨김"], [97, "tspan:last-child", "보임"],
+        [200, ".source-field > .during", "숨김"], [200, ".next-step .press", "눌림"],
+        [233, ".result-panel .ja + text", "숨김"], [[249, 350], ".result-panel .ja + text", "읽기"],
+        [[249, 350], ".result-panel .ja", "읽기"], [[249, 350], ".result-panel .press", "대기"], [370, ".result-panel .press", "눌림"]
+      ],
+      "story-map": [
+        [78, "tspan:last-child", "숨김"], [86, "tspan:last-child", "보임"],
+        [175, ".next-step .press", "눌림"], [175, ".result-panel", "숨김"],
+        [[222, 322], ".result-panel .ja", "읽기"], [[222, 322], ".result-panel .press", "대기"], [340, ".result-panel .press", "눌림"]
+      ],
+      "story-person": [
+        [170, ".preview .during", "보임"], [170, ".candidate .after", "숨김"],
+        [261, ".candidate .after", "보임"], [261, ".result-panel .press", "숨김"],
+        [[301, 374], ".result-panel .press .before", "읽기"], [[301, 374], ".result-panel .press", "대기"],
+        [385, ".result-panel .press", "눌림"], [400, ".result-panel .press .after", "읽기"]
+      ]
+    },
+    "architecture-steps": {
+      "scene-local": [
+        [310, ".client g[transform] .press", "눌림"], [310, ".destination .status", "숨김"], [405, ".destination .status", "읽기"]
+      ],
+      "scene-offline": [
+        [[66, 151], ".meter", "진행 중"], [[155, 409], ".meter", "가득 참"],
+        [[0, 184], ".signal, .station > .appear, .relay .status, .destination .status", "숨김"],
+        [[0, 184], ".station, .nudge", "대기"],
+        [[158, 185], ".client .field", "읽기"], [202, ".link-a .signal", "보임"],
+        [234, ".relay .state-line", "읽기"], [[185, 292], ".link-b .signal, .destination .station > .appear", "숨김"],
+        [310, ".link-b .signal", "보임"], [335, ".destination .station > .appear", "보임"],
+        [400, ".destination .status", "읽기"], [400, ".client .ready-label", "숨김"], [429, ".client .ready-label", "읽기"]
+      ],
+      "scene-text": [
+        [190, ".spinner", "숨김"], [[193, 295], ".spinner", "회전"], [295, ".destination .state-line", "숨김"],
+        [296, ".spinner", "숨김"], [296, ".destination .state-line", "보임"],
+        [319, ".destination .state-line", "읽기"], [319, ".client .received", "숨김"],
+        [392, ".relay .state-line", "읽기"], [467, ".client .received", "읽기"]
+      ],
+      "scene-voice": [
+        [[218, 290], ".client text.status", "읽기"], [290, ".direct-route", "숨김"],
+        [356, ".spinner", "숨김"], [[359, 437], ".spinner", "회전"], [437, ".destination .arrive:last-child .state-line", "숨김"],
+        [438, ".spinner", "숨김"], [438, ".destination .arrive:last-child .state-line", "보임"],
+        [325, ".direct-route", "보임"], [440, ".utterance .bars", "숨김"], [[515, 585], ".client .received", "읽기"]
+      ],
+      "scene-sync": [
+        [190, ".spinner", "숨김"], [[193, 295], ".spinner", "회전"], [295, ".destination .state-line", "숨김"],
+        [296, ".spinner", "숨김"], [296, ".destination .state-line", "보임"],
+        [319, ".destination .state-line", "읽기"], [319, ".client .received", "숨김"],
+        [392, ".relay .state-line", "읽기"], [467, ".client .received", "읽기"], [467, ".client .ready-label", "읽기"]
+      ],
+      "scene-map": [
+        [100, ".relay .state-line", "숨김"], [[125, 160], ".spinner", "회전"], [170, ".spinner", "숨김"],
+        [190, ".relay .state-line", "읽기"], [210, ".client .received", "숨김"], [240, ".client .received", "읽기"],
+        [385, ".destination .status", "숨김"], [410, ".destination .status", "읽기"]
+      ]
+    }
+  };
+
+  const viewer = document.querySelector("#viewer");
+  const result = document.querySelector("#result");
+
+  function matches(element, state, previousOffsets) {
+    if (!element) return false;
+    let opacity = 1;
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.display === "none" || style.visibility === "hidden") return state === "숨김";
+      opacity *= Number(style.opacity);
+    }
+    if (state === "숨김") return opacity < .05;
+    if (state === "보임") return opacity > .5;
+    if (state === "읽기") return opacity >= .98;
+    if (state === "회전") {
+      const offset = getComputedStyle(element).strokeDashoffset;
+      const moved = offset !== previousOffsets.get(element);
+      previousOffsets.set(element, offset);
+      return opacity > .5 && moved;
+    }
+    const transform = getComputedStyle(element).transform;
+    const matrix = transform === "none" ? new DOMMatrix() : new DOMMatrix(transform);
+    if (state === "대기") return opacity > .5 && matrix.isIdentity;
+    if (state === "눌림") return opacity > .5 && matrix.a < .985;
+    if (state === "가득 참") return opacity >= .98 && matrix.a >= .999999;
+    if (state === "진행 중") return opacity >= .98 && matrix.a > .015 && matrix.a < .999999;
+    throw Error("알 수 없는 상태 " + state);
+  }
+
+  function checkMobileArrows(scene) {
+    const unit = scene.getScreenCTM().d;
+    const arrows = scene.querySelectorAll(".scene-flow > g > .chevron");
+    if (arrows.length !== 2) throw Error(scene.id + " · 연결 화살표 개수");
+    let firstGap;
+    for (const arrow of arrows) {
+      const slot = arrow.parentElement;
+      const upper = slot.previousElementSibling.getBoundingClientRect().bottom;
+      const lower = slot.nextElementSibling.getBoundingClientRect().top;
+      const gap = (lower - upper) / unit;
+      if (firstGap === undefined) firstGap = gap;
+      if (Math.abs(gap - firstGap) > 4) throw Error(scene.id + " · 카드 사이 여백");
+      const motion = arrow.getAnimations()[0];
+      const {delay, duration} = motion.effect.getTiming();
+      for (const frame of motion.effect.getKeyframes()) {
+        motion.currentTime = delay + duration * (1 + frame.computedOffset);
+        const box = arrow.getBoundingClientRect();
+        const above = (box.top - upper) / unit;
+        const below = (lower - box.bottom) / unit;
+        if (Math.abs(above - below) > 4 || Math.min(above, below) < 18)
+          throw Error(`${scene.id} · 화살표 위 ${above.toFixed(1)}px / 아래 ${below.toFixed(1)}px`);
+      }
+    }
+  }
+
+  async function check(diagram, file, width) {
+    viewer.width = width;
+    await new Promise(resolve => {
+      viewer.onload = resolve;
+      viewer.src = "../assets/diagrams/" + file + ".svg";
+    });
+    const doc = viewer.contentDocument;
+    if (!doc) throw Error("저장소 루트에서 로컬 HTTP 서버를 열어 실행해 주세요.");
+    const animations = doc.getAnimations();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const selector = diagram === "service-flow" ? ".scene.first .scene-title" : ".overview";
+      const visibleFallback = [...doc.querySelectorAll(selector)].some(el => matches(el, "보임"));
+      if (animations.length || !visibleFallback) throw Error(file + " 정지 화면");
+      return;
+    }
+    if (!animations.length) throw Error(file + " 애니메이션을 찾을 수 없습니다.");
+    for (const animation of animations) animation.pause();
+    const entries = Object.entries(scenes[diagram]);
+    for (const [index, [id, samples]] of entries.entries()) {
+      const scene = [...doc.querySelectorAll(`[id$="${id}"]`)].find(el => {
+        const layout = el.closest(".wide-layout, .portrait-layout");
+        return !layout || getComputedStyle(layout).display !== "none";
+      });
+      const clock = scene.getAnimations({subtree: true});
+      const duration = scene.getAnimations()[0].effect.getTiming().duration;
+      if (diagram === "service-flow" && width <= 640) {
+        for (const animation of clock) animation.currentTime = (index + .95) * duration / entries.length;
+        checkMobileArrows(scene);
+      }
+      for (const [frames, selector, state] of samples) {
+        const elements = [...scene.querySelectorAll(selector)];
+        if (!elements.length) throw Error(file + " · " + selector);
+        const [first, last] = Array.isArray(frames) ? frames : [frames, frames];
+        const previousOffsets = new Map();
+        for (let frame = first; frame <= last; frame++) {
+          const time = index * duration / entries.length + frame * 1000 / 60;
+          for (const animation of clock) animation.currentTime = time;
+          if (!elements.every(el => matches(el, state, previousOffsets))) throw Error(`${file} · ${id} · ${frame}F · ${selector} · ${state}`);
+        }
+      }
+    }
+  }
+
+  function checkMapTiming(doc, map) {
+    const animations = doc.getAnimations();
+    const nodes = [...map.querySelectorAll(".node")];
+    const cues = [
+      [6.8, "scene-local", "browser"],
+      [12.2, "scene-offline", "browser"],
+      [13.4, "scene-offline", "browser"],
+      [14.2, "scene-offline", "vercel"],
+      [21.9, "scene-text", "vercel"],
+      [24.2, "scene-text", "azure"],
+      [32.25, "scene-voice", "vercel"],
+      [34.9, "scene-voice", "browser"],
+      [35.2, "scene-voice", "browser"],
+      [36.5, "scene-voice", "azure"],
+      [41.0, "scene-sync", "browser"],
+      [44.5, "scene-sync", "supabase"],
+      [48.5, "scene-sync", "browser"],
+      [50.5, "scene-map", "browser"],
+      [52.5, "scene-map", "google"],
+      [56.0, "scene-map", "browser"],
+      [60.5, "scene-local", "browser"]
+    ];
+    for (const [seconds, scene, expected] of cues) {
+      for (const animation of animations) animation.currentTime = seconds * 1000;
+      if (!matches(doc.getElementById(scene), "보임")) throw Error(`${seconds}초 · ${scene} 장면 전환`);
+      const active = nodes.filter(node => getComputedStyle(node).fill === "rgb(248, 237, 240)");
+      if (active.length !== 1 || !active[0].classList.contains(expected))
+        throw Error(`${seconds}초 · ${scene} · 상단 카드 ${expected}`);
+    }
+
+    const flows = [...map.querySelectorAll(".flow")];
+    const clock = map.getAnimations({subtree: true});
+    function checkFlow(seconds, route = "", nearStart = false) {
+      for (const animation of clock) animation.currentTime = seconds * 1000;
+      for (const flow of flows) {
+        const style = getComputedStyle(flow);
+        const start = -parseFloat(style.strokeDashoffset);
+        const end = start + parseFloat(style.strokeDasharray);
+        const center = (start + end) / 2;
+        const visible = matches(flow, "보임") && end > 0 && start < 100;
+        const expected = route !== "" && flow.classList.contains(route);
+        const inPosition = nearStart ? center > 0 && center < 35 : center > 65 && center < 100;
+        if (visible !== expected || (visible && !inPosition))
+          throw Error(`${seconds.toFixed(3)}초 · ${flow.getAttribute("href")} · 이동 위치 ${center.toFixed(1)}%`);
+      }
+    }
+    // 하단 장면의 전송·도착 사이에서 같은 선을 따라 나갔다가 거꾸로 돌아와야 한다.
+    const trips = [
+      ["browser-vercel", 13.15, 13.5, 14.95, 15.35],
+      ["browser-vercel", 21.30, 21.62, 26.95, 27.40],
+      ["vercel-azure", 22.70, 23.08, 25.80, 26.18],
+      ["browser-vercel", 30.99, 31.29, 33.14, 33.50],
+      ["vercel-azure", 31.75, 32.03, 32.50, 32.82],
+      ["voice-direct", 35.06, 35.86, 37.49, 38.26],
+      ["browser-supabase", 41.30, 41.62, 46.95, 47.40],
+      ["browser-google", 51.30, 51.62, 53.20, 53.55]
+    ];
+    for (const [route, send, received, reply, returned] of trips) {
+      for (const [from, to, outbound] of [[send, received, true], [reply, returned, false]]) {
+        checkFlow(from - .01);
+        checkFlow(from + .25 * (to - from), route, outbound);
+        checkFlow(from + .75 * (to - from), route, !outbound);
+        checkFlow(to + .01);
+      }
+    }
+    for (const seconds of [6.8, 12.2, 24.2, 34.9, 36.5, 44.5, 50.5, 52.5, 60.5]) checkFlow(seconds);
+  }
+
+  function checkComposition(doc, original) {
+    const maps = [...doc.querySelectorAll(".map")].filter(map => matches(map, "읽기"));
+    if (maps.length !== 1) throw Error("상단 전체도가 하나만 보여야 합니다.");
+    const [map] = maps;
+    if (map.querySelectorAll(".node").length !== 5 || map.querySelectorAll(".wire").length !== 5)
+      throw Error("상단 전체도에 카드 다섯 개와 연결선 다섯 개가 필요합니다.");
+    const flows = [...map.querySelectorAll(".flow")];
+    if (flows.length !== 5) throw Error("다섯 연결선에 이동 표시가 필요합니다.");
+    for (const flow of flows) {
+      const href = flow.getAttribute("href");
+      if (!map.querySelector(`.wire[href="${href}"]`) || doc.querySelector(href)?.pathLength.baseVal !== 100)
+        throw Error(href + " · 이동 표시와 연결선의 공통 경로");
+    }
+    const content = doc.querySelector(".content");
+    if (!original.isEqualNode(content)) throw Error("하단 여섯 장면이 단독 SVG와 다릅니다.");
+    const steps = content.getBoundingClientRect();
+    const canvas = doc.documentElement.getBoundingClientRect();
+    const bounds = map.getBoundingClientRect();
+    const header = map.previousElementSibling.getBoundingClientRect();
+    const unit = map.getScreenCTM().d;
+    const above = (bounds.top - header.bottom) / unit;
+    const below = (steps.top - bounds.bottom) / unit;
+    const minGap = map.closest(".wide-layout") ? 40 : 28;
+    if (Math.min(above, below) < minGap)
+      throw Error(`전체도 위 ${above.toFixed(1)}px / 아래 ${below.toFixed(1)}px 여백`);
+    if (!steps.height || steps.bottom > canvas.bottom + 1) throw Error("장면이 캔버스 밖으로 나갑니다.");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (flows.some(flow => !matches(flow, "숨김"))) throw Error("동작 줄이기 · 이동 표시");
+    } else checkMapTiming(doc, map);
+  }
+
+  async function checkDesktopImage(file, x, y, expected) {
+    // SVG를 문서로 여는 iframe과 달리 이미지로 렌더링할 때의 배치를 확인한다.
+    const image = new Image();
+    image.src = "../assets/diagrams/" + file + ".svg";
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+    const pixel = context.getImageData(x, y, 1, 1).data;
+    if (!pixel.every((channel, index) => channel === expected[index]))
+      throw Error(file + " · 이미지에서 데스크톱 배치 확인 실패");
+  }
+
+  try {
+    const log = [];
+    await checkDesktopImage("architecture", 34, 34, [188, 0, 45, 255]); // 데스크톱 로고의 붉은 바탕
+    await checkDesktopImage("performance", 20, 401, [255, 255, 255, 255]); // 측정 수치 영역 위의 흰 여백
+    log.push("architecture.svg · 데스크톱 이미지 통과", "performance.svg · 데스크톱 이미지 통과");
+    for (const name of Object.keys(scenes)) {
+      for (const [file, width] of [[name, 1024], [name, 390], [name + "-mobile", 390]]) {
+        await check(name, file, width);
+        log.push(`${file}.svg · ${width}px 통과`);
+        if (name === "architecture-steps") {
+          const original = viewer.contentDocument.querySelector(".content");
+          const combined = file.replace("-steps", "");
+          await check(name, combined, width);
+          checkComposition(viewer.contentDocument, original);
+          log.push(`${combined}.svg · ${width}px 통과`);
+        }
+      }
+    }
+    result.textContent = log.join("\n");
+    result.dataset.state = "passed";
+  } catch (error) {
+    result.textContent = "실패 · " + error.message;
+    result.dataset.state = "failed";
+  }
+</script>
+</html>
