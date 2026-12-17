@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="1444" viewBox="0 0 400 1444" preserveAspectRatio="none" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="ko">
   <title id="title">NIHON · 시스템 구조와 기능별 처리 흐름</title>
-  <desc id="desc">위에는 Google, Supabase, 여행자 브라우저와 iOS 앱, Vercel, Azure의 연결 구조가 있고 아래에는 기능별 처리 흐름이 있습니다. 브라우저는 Vercel에서 Next.js 정적 화면을 받아 수록 회화를 찾고, iOS 앱은 회화와 MP3를 설치 파일에 담고 있습니다. 저장한 표현과 대화 기록은 기기에, 웹의 오프라인 화면과 MP3는 서비스 워커가 Cache Storage에 보관합니다. 수록되지 않은 문장은 전송 동의를 받은 뒤 Vercel의 text-translation을 거쳐 Azure Translator에서 번역합니다. 웹의 음성은 Vercel의 speech-token으로 Azure의 임시 토큰을 받은 뒤 브라우저가 Azure Speech에서 글자로 받고, 그 글자를 문자 번역과 같은 경로로 번역합니다. iOS 앱은 Apple 음성 인식으로 글자를 얻습니다. 로그인하면 Supabase Auth가 계정을 확인하고, 서울 리전의 bookmarks 테이블이 그 계정의 북마크만 웹과 iOS 앱에 돌려줍니다. 지도 탭의 지도와 장소 검색은 브라우저와 앱이 Google에 직접 연결해 받고, 기기와 계정에는 장소 ID만 남깁니다.</desc>
+  <desc id="desc">위에는 Google, Supabase, 여행자 브라우저와 iOS 앱, Vercel, Azure의 연결 구조가 있고 아래에는 기능별 처리 흐름이 있습니다. 브라우저는 Vercel에서 Next.js 정적 화면을 받아 수록 회화를 찾고, iOS 앱은 회화와 MP3를 설치 파일에 담고 있습니다. 저장한 표현과 대화 기록은 기기에 남깁니다. 수록되지 않은 문장은 전송 동의를 받은 뒤 Vercel의 text-translation을 거쳐 Azure Translator에서 번역합니다. 웹의 음성은 Vercel의 speech-token으로 Azure의 임시 토큰을 받은 뒤 브라우저가 Azure Speech에서 글자로 받고, 그 글자를 문자 번역과 같은 경로로 번역합니다. iOS 앱은 Apple 음성 인식으로 글자를 얻습니다. 로그인하면 Supabase Auth가 계정을 확인하고, 서울 리전의 bookmarks 테이블이 그 계정의 북마크만 웹과 iOS 앱에 돌려줍니다. 지도 탭의 지도와 장소 검색은 브라우저와 앱이 Google에 직접 연결해 받고, 기기와 계정에는 장소 ID만 남깁니다.</desc>
   <style>
-    :root { --story-cycle: 60s; display: block; max-width: 100%; height: auto; margin-inline: auto; }
+    :root { --story-cycle: 50s; display: block; max-width: 100%; height: auto; margin-inline: auto; }
     text { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: -.35px; }
     .en { font-family: "Helvetica Neue", Arial, sans-serif; letter-spacing: 1.15px; }
     .map { fill: #24272D; color: #344154; text-anchor: middle; }
@@ -39,12 +39,6 @@
     .map-copy { font-weight: 530; fill: #48576A; }
     .appear, .arrive, .signal { opacity: 0; }
     .scene { visibility: hidden; }
-    #scene-offline {
-      --download-done: 2.55s;
-      --transfer-card: calc(var(--download-done) + .95s);
-      --cache-card: calc(var(--transfer-card) + 1.85s);
-      --ready: calc(var(--cache-card) + 1.55s);
-    }
     .canvas { transform-origin: 0 0; }
     .chapter-label { transform: translate(24px, 77px); }
     .headline { transform: translate(24px, 141px); }
@@ -63,7 +57,6 @@
     .map-row:nth-child(3) { transform: translate(0px, 160px); }
     .map-row:nth-child(4) { transform: translate(0px, 240px); }
     .map-row:nth-child(5) { transform: translate(0px, 320px); }
-    .map-row:nth-child(6) { transform: translate(0px, 400px); }
     @media screen and (prefers-reduced-motion: no-preference) {
       .map .node, .map .flow { animation-duration: var(--story-cycle); animation-timing-function: linear; animation-iteration-count: infinite; }
       .map .flow { display: inline; }
@@ -79,8 +72,8 @@
       .map .browser-google { animation-name: map-browser-google; }
       .overview { display: none; }
       .stories { display: inline; }
-      /* 여섯 장면이 10초씩 같은 시계를 쓴다. --cue는 각 장면 안에서의 시간이다. */
-      .scene, .appear, .arrive, .disappear, .press, .station, .nudge, .signal, .meter, .turn-text, .turn-voice, .turn-place {
+      /* 다섯 장면이 10초씩 같은 시계를 쓴다. --cue는 각 장면 안에서의 시간이다. */
+      .scene, .appear, .arrive, .disappear, .press, .station, .nudge, .signal, .turn-text, .turn-voice, .turn-place {
         animation-duration: var(--story-cycle);
         animation-delay: calc(var(--start) + var(--cue, 0s));
         animation-timing-function: cubic-bezier(.2, .8, .2, 1);
@@ -100,97 +93,91 @@
       .turn-text { animation-name: text-direction; }
       .turn-voice { animation-name: voice-direction; }
       .turn-place { animation-name: place-direction; }
-      .meter { animation-name: download; animation-timing-function: linear; transform-box: fill-box; transform-origin: left center; }
       .spinner { animation: spin 900ms linear infinite; }
       .bars rect { animation: wave 640ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
       .bars rect:nth-child(3n+2) { animation-delay: -210ms; }
       .bars rect:nth-child(3n) { animation-delay: -410ms; }
     }
     @keyframes map-browser {
-      22.7667%, 25.5833%, 36.3%, 45.6667%, 52.4167%, 55.8333%, 60.0333%, 63.7667%, 69.6333%, 79%, 86.3%, 89.25% { fill: #F5F7F9; color: #445469; }
-      0%, 22.5%, 25.85%, 36.0333%, 45.9333%, 52.15%, 56.1%, 59.7667%, 64.0333%, 69.3667%, 79.2667%, 86.0333%, 89.5167%, 100% { fill: #F8EDF0; color: #914358; }
+      23.56%, 34.8%, 42.9%, 47%, 52.04%, 56.52%, 63.56%, 74.8%, 83.56%, 87.1% { fill: #F5F7F9; color: #445469; }
+      0%, 23.24%, 35.12%, 42.58%, 47.32%, 51.72%, 56.84%, 63.24%, 75.12%, 83.24%, 87.42%, 100% { fill: #F8EDF0; color: #914358; }
     }
     @keyframes map-vercel {
-      0%, 22.5%, 25.85%, 36.0333%, 38.7333%, 43.6333%, 45.9333%, 52.15%, 56.1%, 100% { fill: #F5F7F9; color: #445469; }
-      22.7667%, 25.5833%, 36.3%, 38.4667%, 43.9%, 45.6667%, 52.4167%, 55.8333% { fill: #F8EDF0; color: #914358; }
+      0%, 23.24%, 26.48%, 32.36%, 35.12%, 42.58%, 47.32%, 100% { fill: #F5F7F9; color: #445469; }
+      23.56%, 26.16%, 32.68%, 34.8%, 42.9%, 47% { fill: #F8EDF0; color: #914358; }
     }
     @keyframes map-azure {
-      0%, 38.4667%, 43.9%, 59.7667%, 64.0333%, 100% { fill: #F5F7F9; color: #445469; }
-      38.7333%, 43.6333%, 60.0333%, 63.7667% { fill: #F8EDF0; color: #914358; }
+      0%, 26.16%, 32.68%, 51.72%, 56.84%, 100% { fill: #F5F7F9; color: #445469; }
+      26.48%, 32.36%, 52.04%, 56.52% { fill: #F8EDF0; color: #914358; }
     }
     @keyframes map-supabase {
-      0%, 69.3667%, 79.2667%, 100% { fill: #F5F7F9; color: #445469; }
-      69.6333%, 79% { fill: #F8EDF0; color: #914358; }
+      0%, 63.24%, 75.12%, 100% { fill: #F5F7F9; color: #445469; }
+      63.56%, 74.8% { fill: #F8EDF0; color: #914358; }
     }
     /* 길이 100인 경로 양끝에 표시를 숨기고 하단 장면의 전송·응답 때만 왕복시킨다. */
     @keyframes map-browser-vercel {
-      0%, 21.9167%, 25.5833%, 35.5%, 45.6667%, 51.65%, 55.8333%, 100% { stroke-dashoffset: var(--before-track); }
-      22.5%, 24.9167%, 36.0333%, 44.9167%, 52.15%, 55.2333% { stroke-dashoffset: var(--after-track); }
+      0%, 22.6%, 34.8%, 41.98%, 47%, 100% { stroke-dashoffset: var(--before-track); }
+      23.24%, 33.9%, 42.58%, 46.28% { stroke-dashoffset: var(--after-track); }
     }
     @keyframes map-vercel-azure {
-      0%, 37.8333%, 43.6333%, 52.9167%, 54.7%, 100% { stroke-dashoffset: var(--before-track); }
-      38.4667%, 43%, 53.3833%, 54.1667% { stroke-dashoffset: var(--after-track); }
+      0%, 25.4%, 32.36%, 43.5%, 45.64%, 100% { stroke-dashoffset: var(--before-track); }
+      26.16%, 31.6%, 44.06%, 45% { stroke-dashoffset: var(--after-track); }
     }
     @keyframes map-voice-direct {
-      0%, 58.4333%, 63.7667%, 100% { stroke-dashoffset: var(--before-track); }
-      59.7667%, 62.4833% { stroke-dashoffset: var(--after-track); }
+      0%, 50.12%, 56.52%, 100% { stroke-dashoffset: var(--before-track); }
+      51.72%, 54.98% { stroke-dashoffset: var(--after-track); }
     }
     @keyframes map-browser-supabase {
-      0%, 68.8333%, 79%, 100% { stroke-dashoffset: var(--before-track); }
-      69.3667%, 78.25% { stroke-dashoffset: var(--after-track); }
+      0%, 62.6%, 74.8%, 100% { stroke-dashoffset: var(--before-track); }
+      63.24%, 73.9% { stroke-dashoffset: var(--after-track); }
     }
     @keyframes map-google {
-      0%, 86.0333%, 89.5167%, 100% { fill: #F5F7F9; color: #445469; }
-      86.3%, 89.25% { fill: #F8EDF0; color: #914358; }
+      0%, 83.24%, 87.42%, 100% { fill: #F5F7F9; color: #445469; }
+      83.56%, 87.1% { fill: #F8EDF0; color: #914358; }
     }
     @keyframes map-browser-google {
-      0%, 85.5%, 89.25%, 100% { stroke-dashoffset: var(--before-track); }
-      86.0333%, 88.6667% { stroke-dashoffset: var(--after-track); }
+      0%, 82.6%, 87.1%, 100% { stroke-dashoffset: var(--before-track); }
+      83.24%, 86.4% { stroke-dashoffset: var(--after-track); }
     }
     @keyframes chapter {
-      0%, 16.66% { opacity: .75; visibility: visible; }
-      0.2667%, 16.4% { opacity: 1; visibility: visible; }
-      16.6667%, 100% { opacity: 0; visibility: hidden; }
+      0%, 19.992% { opacity: .75; visibility: visible; }
+      0.32%, 19.68% { opacity: 1; visibility: visible; }
+      20%, 100% { opacity: 0; visibility: hidden; }
     }
-    @keyframes show { 0%, 25.3333%, 100% { opacity: 0; } 0.05%, 22% { opacity: 1; } }
-    @keyframes hide { 0%, 25.3333%, 100% { opacity: 1; } 0.05%, 22% { opacity: 0; } }
+    @keyframes show { 0%, 30.4%, 100% { opacity: 0; } 0.06%, 26.4% { opacity: 1; } }
+    @keyframes hide { 0%, 30.4%, 100% { opacity: 1; } 0.06%, 26.4% { opacity: 0; } }
     @keyframes reveal {
-      0%, 25.3333%, 100% { opacity: 0; transform: translateY(5px); }
-      0.4%, 22% { opacity: 1; transform: none; }
+      0%, 30.4%, 100% { opacity: 0; transform: translateY(5px); }
+      0.48%, 26.4% { opacity: 1; transform: none; }
     }
     @keyframes press {
-      0%, 0.7%, 100% { transform: none; filter: none; }
-      0.25%, 0.4% { transform: translateY(2px) scale(.95); filter: brightness(.90); }
+      0%, 0.84%, 100% { transform: none; filter: none; }
+      0.3%, 0.48% { transform: translateY(2px) scale(.95); filter: brightness(.90); }
     }
     @keyframes receive {
-      0%, 0.75%, 100% { transform: none; }
-      0.3% { transform: scale(.98); }
+      0%, 0.9%, 100% { transform: none; }
+      0.36% { transform: scale(.98); }
     }
     @keyframes forward {
-      0%, 0.8%, 100% { transform: none; }
-      0.3333%, 0.4333% { transform: translateX(5px); }
+      0%, 0.96%, 100% { transform: none; }
+      0.4%, 0.52% { transform: translateX(5px); }
     }
     @keyframes accent {
-      0%, 0.8%, 100% { opacity: 0; }
-      0.3333%, 0.4333% { opacity: 1; }
+      0%, 0.96%, 100% { opacity: 0; }
+      0.4%, 0.52% { opacity: 1; }
     }
     /* 응답 시 꺾쇠가 호출자 쪽을 향한다. 음성은 토큰 왕복 뒤 직접 연결한다. */
     @keyframes text-direction {
-      0%, 23.3333%, 100% { transform: none; }
-      9.3333% { transform: rotate(180deg); }
+      0%, 28%, 100% { transform: none; }
+      11.2% { transform: rotate(180deg); }
     }
     @keyframes voice-direction {
-      0%, 8%, 23.3333%, 100% { transform: none; }
-      4%, 12.3333% { transform: rotate(180deg); }
+      0%, 9.6%, 28%, 100% { transform: none; }
+      4.8%, 14.8% { transform: rotate(180deg); }
     }
     @keyframes place-direction {
-      0%, 23.3333%, 100% { transform: none; }
-      4.8333% { transform: rotate(180deg); }
-    }
-    /* 60초 루프의 2.5%가 막대가 차는 1.5초다. */
-    @keyframes download {
-      0%, 25.3333%, 100% { transform: scaleX(0); }
-      2.5%, 22% { transform: scaleX(1); }
+      0%, 28%, 100% { transform: none; }
+      5.8% { transform: rotate(180deg); }
     }
     @keyframes wave { from { transform: scaleY(.4); } to { transform: scaleY(1); } }
     @keyframes spin { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
@@ -214,7 +201,6 @@
     <symbol id="languages" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h12M9 3v2.5M12.5 5.5c-1.1 4.8-4.1 8.5-9 10.8M5.5 9.5c1.2 2.6 3 4.6 5.5 6M13 21l4.4-10.5L21.8 21m-7.3-3.5h5.8"/></g></symbol>
     <symbol id="library" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16m5-16v16m4-14 4-1 4 14-4 1z"/></g></symbol>
     <symbol id="store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v6c0 4 16 4 16 0v-6"/></g></symbol>
-    <symbol id="download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v12m-4.6-4.6 4.6 4.6 4.6-4.6M4 16.5v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></g></symbol>
     <symbol id="place-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.4 9 4l6 2.5 5.5-2.4v13.5L15 20l-6-2.5-5.5 2.4ZM9 4v13.5M15 6.5V20"/></g></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -299,10 +285,10 @@
       <text class="direct-label" x="277" y="836">토큰 발급 후 음성 직접 연결</text>
     </g>
 
-    <!-- 아래 여섯 장면은 단독 이미지 architecture-steps-mobile.svg와 같은 내용과 타이밍을 쓴다. -->
+    <!-- 아래 다섯 장면은 단독 이미지 architecture-steps-mobile.svg와 같은 내용과 타이밍을 쓴다. -->
     <g class="content" fill="#22262D">
       <g class="overview">
-        <text x="0" y="0" class="overview-title">회화와 장소가 오가는 여섯 가지 경로</text>
+        <text x="0" y="0" class="overview-title">회화와 장소가 오가는 다섯 가지 경로</text>
         <g class="map-rows">
           <g class="map-row">
             <use href="#library" x="0" y="-16" width="24" height="24" color="#BC002D"/>
@@ -310,14 +296,6 @@
             <g class="map-detail">
               <text x="0" y="0" class="map-copy">브라우저에서 수록 회화를 찾고</text>
               <text x="0" y="23" class="map-copy">표현과 대화 기록은 localStorage에 저장해요.</text>
-            </g>
-          </g>
-          <g class="map-row">
-            <use href="#download" x="0" y="-16" width="24" height="24" color="#BC002D"/>
-            <text x="37" y="5" class="map-title">오프라인 준비</text>
-            <g class="map-detail">
-              <text x="0" y="0" class="map-copy">Vercel의 정적 화면과 MP3를 받아</text>
-              <text x="0" y="23" class="map-copy">서비스 워커가 Cache Storage에 보관해요.</text>
             </g>
           </g>
           <g class="map-row">
@@ -448,112 +426,6 @@
                 <g class="state-line">
                   <use href="#check" x="18" y="76" width="17" height="17" color="#BC002D"/>
                   <text x="43" y="90" class="status">표현 저장됨</text>
-                </g>
-              </g>
-            </g>
-          </g>
-        </g>
-        <g id="scene-offline" class="scene" style="--start:-50s">
-          <g class="chapter-label">
-            <use href="#download" x="0" y="0" width="25" height="25" color="#BC002D"/>
-            <text x="35" y="21" class="chapter-name">오프라인 준비</text>
-            <text x="170" y="20" class="hint">iOS 앱은 설치 때 포함</text>
-          </g>
-          <text x="0" y="0" class="headline">화면과 음원을 미리 받아요</text>
-          <g class="client">
-            <rect x="0" y="0" width="288" height="154" rx="18" fill="#EFF2F5"/>
-            <use href="#browser" x="17" y="14" width="22" height="22" color="#536176"/>
-            <text x="48" y="31" class="browser-title">여행자 브라우저</text>
-            <text x="270" y="30" class="domain">nihon.today</text>
-            <g class="press" style="--cue:0.65s">
-              <g class="disappear" style="--cue:var(--download-done)">
-                <rect x="17" y="57" width="254" height="42" rx="12" fill="#BC002D"/>
-                <g class="disappear" style="--cue:0.9s">
-                  <text x="144" y="84" class="button-label center">이 기기에 준비하기</text>
-                </g>
-                <g class="appear" style="--cue:0.9s">
-                  <text x="144" y="84" class="button-label center">화면과 음원 받는 중</text>
-                </g>
-              </g>
-              <g class="appear" style="--cue:var(--download-done)">
-                <g class="disappear" style="--cue:var(--ready)">
-                  <text x="144" y="84" class="field center">다운로드 완료</text>
-                </g>
-              </g>
-              <g class="appear" style="--cue:var(--ready)">
-                <g class="ready-label">
-                  <rect x="17" y="57" width="254" height="42" rx="12" fill="#FBECEF"/>
-                  <use href="#check" x="83" y="69" width="19" height="19" color="#BC002D"/>
-                  <text x="111" y="84" class="status">준비 완료</text>
-                </g>
-              </g>
-            </g>
-            <g class="appear" style="--cue:0.9s">
-              <g class="disappear" style="--cue:var(--ready)">
-                <g class="progress-track">
-                  <rect x="18" y="114" width="252" height="6" rx="3" fill="#E0E5EC"/>
-                  <g class="meter" style="--cue:calc(var(--download-done) - 1.5s)">
-                    <rect x="18" y="114" width="252" height="6" rx="3" fill="#BC002D"/>
-                  </g>
-                </g>
-              </g>
-            </g>
-            <g class="arrive" style="--cue:calc(var(--ready) + .05s)">
-              <text x="18" y="132" class="detail">인터넷 없이도 열 수 있어요</text>
-            </g>
-          </g>
-          <g class="link-a">
-            <g class="outbound">
-              <g class="nudge" style="--cue:calc(var(--download-done) + .6s)">
-                <use href="#chevron" x="-15" y="-15" width="30" height="30" color="#9BA6B5"/>
-                <g class="signal">
-                  <use href="#chevron" x="-15" y="-15" width="30" height="30" color="#BC002D"/>
-                </g>
-              </g>
-            </g>
-          </g>
-          <g class="relay">
-            <g class="station" style="--cue:var(--transfer-card)">
-              <rect x="0" y="0" width="260" height="106" rx="17" fill="#F5F6F8"/>
-              <g class="appear">
-                <g class="disappear" style="--cue:var(--cache-card)">
-                  <rect x="0" y="0" width="260" height="106" rx="17" fill="#FBECEF"/>
-                </g>
-              </g>
-              <use href="#vercel" x="18" y="14" width="26" height="26" color="#22262D"/>
-              <text x="55" y="36" class="service-name latin">Vercel</text>
-              <text x="18" y="65" class="detail">Next.js 정적 화면 · MP3</text>
-              <g class="arrive" style="--cue:calc(var(--transfer-card) + .1s)">
-                <g class="state-line">
-                  <use href="#check" x="18" y="76" width="17" height="17" color="#BC002D"/>
-                  <text x="43" y="90" class="status">파일 전송 완료</text>
-                </g>
-              </g>
-            </g>
-          </g>
-          <g class="link-b">
-            <g class="outbound">
-              <g class="nudge" style="--cue:calc(var(--cache-card) - .4s)">
-                <use href="#chevron" x="-15" y="-15" width="30" height="30" color="#9BA6B5"/>
-                <g class="signal">
-                  <use href="#chevron" x="-15" y="-15" width="30" height="30" color="#BC002D"/>
-                </g>
-              </g>
-            </g>
-          </g>
-          <g class="destination">
-            <g class="station" style="--cue:var(--cache-card)">
-              <rect x="0" y="0" width="260" height="106" rx="17" fill="#F5F6F8"/>
-              <g class="appear">
-                <rect x="0" y="0" width="260" height="106" rx="17" fill="#FBECEF"/>
-              </g>
-              <use href="#store" x="18" y="14" width="26" height="26" color="#22262D"/>
-              <text x="55" y="36" class="service-name latin">Cache Storage</text>
-              <text x="18" y="65" class="detail">서비스 워커가 파일 보관</text>
-              <g class="arrive" style="--cue:calc(var(--cache-card) + 1.05s)">
-                <g class="state-line">
-                  <use href="#check" x="18" y="76" width="17" height="17" color="#BC002D"/>
-                  <text x="43" y="90" class="status">오프라인 저장 완료</text>
                 </g>
               </g>
             </g>

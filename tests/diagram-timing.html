@@ -38,15 +38,6 @@
       "scene-local": [
         [310, ".client g[transform] .press", "눌림"], [310, ".destination .status", "숨김"], [405, ".destination .status", "읽기"]
       ],
-      "scene-offline": [
-        [[66, 151], ".meter", "진행 중"], [[155, 409], ".meter", "가득 참"],
-        [[0, 184], ".signal, .station > .appear, .relay .status, .destination .status", "숨김"],
-        [[0, 184], ".station, .nudge", "대기"],
-        [[158, 185], ".client .field", "읽기"], [202, ".link-a .signal", "보임"],
-        [234, ".relay .state-line", "읽기"], [[185, 292], ".link-b .signal, .destination .station > .appear", "숨김"],
-        [310, ".link-b .signal", "보임"], [335, ".destination .station > .appear", "보임"],
-        [400, ".destination .status", "읽기"], [400, ".client .ready-label", "숨김"], [429, ".client .ready-label", "읽기"]
-      ],
       "scene-text": [
         [190, ".spinner", "숨김"], [[193, 295], ".spinner", "회전"], [295, ".destination .state-line", "숨김"],
         [296, ".spinner", "숨김"], [296, ".destination .state-line", "보임"],
@@ -175,22 +166,19 @@
     const nodes = [...map.querySelectorAll(".node")];
     const cues = [
       [6.8, "scene-local", "browser"],
-      [12.2, "scene-offline", "browser"],
-      [13.4, "scene-offline", "browser"],
-      [14.2, "scene-offline", "vercel"],
-      [21.9, "scene-text", "vercel"],
-      [24.2, "scene-text", "azure"],
-      [32.25, "scene-voice", "vercel"],
-      [34.9, "scene-voice", "browser"],
-      [35.2, "scene-voice", "browser"],
-      [36.5, "scene-voice", "azure"],
-      [41.0, "scene-sync", "browser"],
-      [44.5, "scene-sync", "supabase"],
-      [48.5, "scene-sync", "browser"],
-      [50.5, "scene-map", "browser"],
-      [52.5, "scene-map", "google"],
-      [56.0, "scene-map", "browser"],
-      [60.5, "scene-local", "browser"]
+      [11.9, "scene-text", "vercel"],
+      [14.2, "scene-text", "azure"],
+      [22.25, "scene-voice", "vercel"],
+      [24.9, "scene-voice", "browser"],
+      [25.2, "scene-voice", "browser"],
+      [26.5, "scene-voice", "azure"],
+      [31.0, "scene-sync", "browser"],
+      [34.5, "scene-sync", "supabase"],
+      [38.5, "scene-sync", "browser"],
+      [40.5, "scene-map", "browser"],
+      [42.5, "scene-map", "google"],
+      [46.0, "scene-map", "browser"],
+      [50.5, "scene-local", "browser"]
     ];
     for (const [seconds, scene, expected] of cues) {
       for (const animation of animations) animation.currentTime = seconds * 1000;
@@ -218,14 +206,13 @@
     }
     // 하단 장면의 전송·도착 사이에서 같은 선을 따라 나갔다가 거꾸로 돌아와야 한다.
     const trips = [
-      ["browser-vercel", 13.15, 13.5, 14.95, 15.35],
-      ["browser-vercel", 21.30, 21.62, 26.95, 27.40],
-      ["vercel-azure", 22.70, 23.08, 25.80, 26.18],
-      ["browser-vercel", 30.99, 31.29, 33.14, 33.50],
-      ["vercel-azure", 31.75, 32.03, 32.50, 32.82],
-      ["voice-direct", 35.06, 35.86, 37.49, 38.26],
-      ["browser-supabase", 41.30, 41.62, 46.95, 47.40],
-      ["browser-google", 51.30, 51.62, 53.20, 53.55]
+      ["browser-vercel", 11.30, 11.62, 16.95, 17.40],
+      ["vercel-azure", 12.70, 13.08, 15.80, 16.18],
+      ["browser-vercel", 20.99, 21.29, 23.14, 23.50],
+      ["vercel-azure", 21.75, 22.03, 22.50, 22.82],
+      ["voice-direct", 25.06, 25.86, 27.49, 28.26],
+      ["browser-supabase", 31.30, 31.62, 36.95, 37.40],
+      ["browser-google", 41.30, 41.62, 43.20, 43.55]
     ];
     for (const [route, send, received, reply, returned] of trips) {
       for (const [from, to, outbound] of [[send, received, true], [reply, returned, false]]) {
@@ -235,7 +222,7 @@
         checkFlow(to + .01);
       }
     }
-    for (const seconds of [6.8, 12.2, 24.2, 34.9, 36.5, 44.5, 50.5, 52.5, 60.5]) checkFlow(seconds);
+    for (const seconds of [6.8, 14.2, 24.9, 26.5, 34.5, 40.5, 42.5, 50.5]) checkFlow(seconds);
   }
 
   function checkComposition(doc, original) {
@@ -252,7 +239,7 @@
         throw Error(href + " · 이동 표시와 연결선의 공통 경로");
     }
     const content = doc.querySelector(".content");
-    if (!original.isEqualNode(content)) throw Error("하단 여섯 장면이 단독 SVG와 다릅니다.");
+    if (!original.isEqualNode(content)) throw Error("하단 다섯 장면이 단독 SVG와 다릅니다.");
     const steps = content.getBoundingClientRect();
     const canvas = doc.documentElement.getBoundingClientRect();
     const bounds = map.getBoundingClientRect();
