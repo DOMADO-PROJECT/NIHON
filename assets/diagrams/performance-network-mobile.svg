@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="1130" viewBox="0 0 400 1130" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">NIHON · API 리전을 도쿄로 옮기고 토큰을 캐싱해 줄인 응답 시간</title>
+  <desc id="desc">NIHON의 번역·음성 서버리스 함수 리전을 iad1(미국 워싱턴 D.C.)에서 hnd1(일본 도쿄)로 옮기고, 음성 토큰을 9분간 캐싱하고, iOS 앱에서 HTTP keep-alive로 연결을 재사용한 결과입니다. 2026년 11월 29일 서울에서 Chrome으로 5초 간격 9회 측정한 중앙값 기준으로 음성 토큰 받기는 1,161ms에서 303ms, 일본어 문장 번역은 377ms에서 124ms, 한국어 문장 번역은 265ms에서 126ms로 줄었습니다. 9분 안에 다시 들을 때는 토큰을 요청하지 않아 토큰 대기가 1,161ms에서 0ms가 됐고, iOS 앱의 번역 요청은 HTTP keep-alive로 133ms에서 98ms로 줄었습니다(Mac curl 7회 중앙값). 개선 전 값은 직전 배포에 같은 요청을 보내 측정했습니다. 하단 탭 전환 시간은 측정·검증 기록에 따로 적었습니다. 값은 고정하고 막대만 최종 비율로 줄인 뒤 유지하는 12초 모션을 반복하며, 모션 감소 설정에서는 최종 비율을 정적으로 보여 줍니다.</desc>
+  <metadata>{"measured":"2026-11-29","location":"Seoul, KR (Vercel edge icn1)","commits":{"server":"f44e6bb perf(api): 서버 함수를 도쿄 리전으로 옮기고 번역 응답 시간을 줄임","app":"433d64a perf(ios): 음성 토큰과 연결을 재사용하고 탭 화면을 유지함"},"before":{"deployment":"previous production build (13f4269)","function_region":"iad1"},"after":{"deployment":"production nihon.today (f44e6bb)","function_region":"hnd1"},"method":"Chrome fetch from the same browser, 1 warm-up then 9 samples 5 s apart, median","raw_ms":{"token":{"before":[1027,1067,1041,1181,1235,1243,1161,1125,1222],"after":[261,534,294,384,303,454,314,252,273]},"ja":{"text":"お水をください。","before":[444,323,381,289,310,405,321,393,377],"after":[124,124,121,123,126,115,127,126,130]},"ko":{"text":"물 좀 주세요.","before":[382,263,270,280,264,321,259,265,265],"after":[151,119,120,126,118,134,128,125,146]},"replay":{"note":"before = token median (fetched on every play); after = 0 because no token request within 9 minutes"},"connection":{"tool":"curl on macOS, two POSTs per invocation to nihon.today/api/text-translation (hnd1)","new_connection":[144,128,129,133,144,160,114],"reused_connection":[101,92,342,98,101,94,91]}},"not_measured":"Bottom-tab switching keeps visited screens alive; no timing recorded.","animation":{"cycle_seconds":12,"reduced_motion":"static final values"}}</metadata>
+  <style>text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.35px}
+    .en {font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:1.15px}
+    .n {font-family:"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+    .measure {transform-origin:0 0}
+    @media (prefers-reduced-motion:no-preference) {
+      .measure {animation:shrink 12s cubic-bezier(.23,1,.32,1) infinite both,cycle 12s linear infinite both;animation-delay:var(--delay)}
+    }
+    /* 값은 고정한다. 막대가 줄어드는 중간 길이는 측정값이 아니며, 최종 비율을 오래 유지한다. */
+    @keyframes shrink {0%,3%{transform:scaleX(1)}17%,100%{transform:scaleX(var(--ratio))}}
+    @keyframes cycle {0%,98%,100%{opacity:0}3%,95%{opacity:1}}
+    @media (prefers-reduced-motion:reduce) {.measure {animation:none;opacity:1}}</style>
+  <defs>
+    <symbol id="app-mark" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#BC002D"/>
+      <path d="M256 65 C358.724 65 442 148.276 442 251 C442 353.724 358.724 437 256 437 C225.344 437 196.411 429.594 170.922 416.333 C167.306 414.439 163 414.267 158.867 415.989 L110.128 438.378 C94.111 445.439 80.333 435.967 84.122 421.844 C85.328 417.711 87.739 414.439 90.667 410.822 L114.433 376.033 C117.878 371.211 117.878 367.25 114.089 362.428 C86.706 330.05 70 291.472 70 251 C70 148.276 153.276 65 256 65Z" fill="#FFFFFF"/>
+      <path d="M195 162C205 164 210 171 207 180C197 224 196 273 204 317C206 328 199 336 189 337C179 338 172 332 170 322C161 271 162 221 173 174C175 164 184 160 195 162Z" fill="#BC002D"/>
+      <path d="M248 177C272 174 304 174 328 177C338 178 343 184 342 194C341 203 335 208 326 208C301 206 275 206 249 209C238 210 232 204 232 194C232 184 238 179 248 177Z" fill="#BC002D"/>
+      <path d="M239 255C246 251 254 253 259 259C264 266 263 272 258 278C254 283 257 289 265 293C280 299 303 300 325 296C337 294 344 300 345 310C346 320 340 327 330 329C297 334 264 332 242 323C222 315 214 304 215 286C215 272 222 259 239 255Z" fill="#BC002D"/>
+    </symbol>
+    <symbol id="wordmark" viewBox="0 0 1080 224">
+      <path d="M18 4H42C48 4 52 6 56 11L162 132V18C162 10.268 168.268 4 176 4H200C207.732 4 214 10.268 214 18V202C214 209.732 207.732 216 200 216H176C170 216 166 214 162 209L56 89V202C56 209.732 49.732 216 42 216H18C10.268 216 4 209.732 4 202V18C4 10.268 10.268 4 18 4Z" fill="#24272D"/>
+      <path d="M286 4H310C317.732 4 324 10.268 324 18V202C324 209.732 317.732 216 310 216H286C278.268 216 272 209.732 272 202V18C272 10.268 278.268 4 286 4Z" fill="#24272D"/>
+      <path d="M396 4H420C427.732 4 434 10.268 434 18V84H530V18C530 10.268 536.268 4 544 4H568C575.732 4 582 10.268 582 18V202C582 209.732 575.732 216 568 216H544C536.268 216 530 209.732 530 202V130H434V202C434 209.732 427.732 216 420 216H396C388.268 216 382 209.732 382 202V18C382 10.268 388.268 4 396 4Z" fill="#24272D"/>
+      <path d="M880 4H904C910 4 914 6 918 11L1024 132V18C1024 10.268 1030.268 4 1038 4H1062C1069.732 4 1076 10.268 1076 18V202C1076 209.732 1069.732 216 1062 216H1038C1032 216 1028 214 1024 209L918 89V202C918 209.732 911.732 216 904 216H880C872.268 216 866 209.732 866 202V18C866 10.268 872.268 4 880 4Z" fill="#24272D"/>
+      <path d="M724 4 C783.646 4 832 52.354 832 112 C832 171.646 783.646 220 724 220 C706.2 220 689.4 215.7 674.6 208 C672.5 206.9 670 206.8 667.6 207.8 L639.3 220.8 C630 224.9 622 219.4 624.2 211.2 C624.9 208.8 626.3 206.9 628 204.8 L641.8 184.6 C643.8 181.8 643.8 179.5 641.6 176.7 C625.7 157.9 616 135.5 616 112 C616 52.354 664.354 4 724 4Z" fill="#BC002D"/>
+    </symbol>
+  </defs>
+  <rect width="400" height="1130" fill="#FFFFFF"/>
+  <g id="diagram-header">
+    <use href="#app-mark" x="18" y="18" width="25" height="25"/>
+    <use href="#wordmark" x="50" y="23" width="70" height="15"/>
+    <text x="133" y="35" font-size="11" font-weight="700" fill="#BC002D" class="en">PERFORMANCE</text>
+    <text x="382" y="35" font-size="12" font-weight="520" fill="#5E6877" text-anchor="end">요청부터 응답까지</text>
+    <path d="M18 56H382" stroke="#D5DAE0" stroke-width="1"/>
+  </g>
+  <g id="result">
+    <text x="18" y="95" font-size="23" font-weight="720" fill="#22262D">API 리전을 도쿄로 옮기고,</text>
+    <text x="18" y="125" font-size="23" font-weight="720" fill="#22262D">토큰을 캐싱합니다</text>
+    <rect x="18" y="170" width="10" height="10" fill="#A3ACB7"/><text x="34" y="179" font-size="13.5" font-weight="550" fill="#4D5968">개선 전 · iad1(워싱턴 D.C. 서버)</text>
+    <rect x="18" y="192" width="10" height="10" fill="#BC002D"/><text x="34" y="201" font-size="13.5" font-weight="550" fill="#4D5968">개선 후 · hnd1(도쿄 서버) · 토큰 캐싱</text>
+    <path d="M18 218H382" stroke="#D5DAE0" stroke-width="1"/>
+  </g>
+  <g id="metric-token" data-before="1161" data-after="303" data-unit="ms">
+    <text x="18" y="254" font-size="18" font-weight="680" fill="#22262D">음성 토큰 받기</text>
+    <text x="382" y="255" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">73.9%</text>
+    <text x="18" y="280" font-size="16" font-weight="500" fill="#4D5968" class="n">1,161 → <tspan fill="#22262D" font-weight="650">303 ms</tspan></text>
+    <rect x="18" y="294" width="364" height="11" fill="#A3ACB7" data-series="before"/>
+    <g transform="translate(18 311)"><rect width="364" height="11" fill="#BC002D" class="measure" data-series="after" style="transform:scaleX(0.2610);--ratio:0.2610;--delay:0.00s"/></g>
+    <text x="18" y="342" font-size="13.5" font-weight="500" fill="#5E6877">대화 시작·일본어 듣기 전 · 웹·앱</text>
+    <text x="18" y="362" font-size="13.5" font-weight="500" fill="#5E6877">함수 리전 iad1 → hnd1</text>
+  </g>
+  <path d="M18 374H382" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="metric-ja" data-before="377" data-after="124" data-unit="ms">
+    <text x="18" y="404" font-size="18" font-weight="680" fill="#22262D">일본어 문장 번역</text>
+    <text x="382" y="405" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">67.1%</text>
+    <text x="18" y="430" font-size="16" font-weight="500" fill="#4D5968" class="n">377 → <tspan fill="#22262D" font-weight="650">124 ms</tspan></text>
+    <rect x="18" y="444" width="364" height="11" fill="#A3ACB7" data-series="before"/>
+    <g transform="translate(18 461)"><rect width="364" height="11" fill="#BC002D" class="measure" data-series="after" style="transform:scaleX(0.3289);--ratio:0.3289;--delay:0.06s"/></g>
+    <text x="18" y="492" font-size="13.5" font-weight="500" fill="#5E6877">번역문과 한글 읽기를 함께 받기</text>
+    <text x="18" y="512" font-size="13.5" font-weight="500" fill="#5E6877">hnd1 이전 · 읽기 요청을 번역과 동시에</text>
+  </g>
+  <path d="M18 524H382" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="metric-ko" data-before="265" data-after="126" data-unit="ms">
+    <text x="18" y="554" font-size="18" font-weight="680" fill="#22262D">한국어 문장 번역</text>
+    <text x="382" y="555" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">52.5%</text>
+    <text x="18" y="580" font-size="16" font-weight="500" fill="#4D5968" class="n">265 → <tspan fill="#22262D" font-weight="650">126 ms</tspan></text>
+    <rect x="18" y="594" width="364" height="11" fill="#A3ACB7" data-series="before"/>
+    <g transform="translate(18 611)"><rect width="364" height="11" fill="#BC002D" class="measure" data-series="after" style="transform:scaleX(0.4755);--ratio:0.4755;--delay:0.12s"/></g>
+    <text x="18" y="642" font-size="13.5" font-weight="500" fill="#5E6877">번역문과 일본어 읽기</text>
+    <text x="18" y="662" font-size="13.5" font-weight="500" fill="#5E6877">함수 리전 iad1 → hnd1</text>
+  </g>
+  <path d="M18 674H382" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="metric-replay" data-before="1161" data-after="0" data-unit="ms">
+    <text x="18" y="704" font-size="18" font-weight="680" fill="#22262D">다시 듣기 전 토큰 대기</text>
+    <text x="382" y="705" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">100.0%</text>
+    <text x="18" y="730" font-size="16" font-weight="500" fill="#4D5968" class="n">1,161 → <tspan fill="#22262D" font-weight="650">0 ms</tspan></text>
+    <rect x="18" y="744" width="364" height="11" fill="#A3ACB7" data-series="before"/>
+    <g transform="translate(18 761)"><rect width="364" height="11" fill="#BC002D" class="measure" data-series="after" style="transform:scaleX(0.0000);--ratio:0.0000;--delay:0.18s"/></g>
+    <text x="18" y="792" font-size="13.5" font-weight="500" fill="#5E6877">9분 안에 다시 들을 때 · 웹·앱</text>
+    <text x="18" y="812" font-size="13.5" font-weight="500" fill="#5E6877">음성 토큰 9분 캐싱</text>
+  </g>
+  <path d="M18 824H382" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="metric-connection" data-before="133" data-after="98" data-unit="ms">
+    <text x="18" y="854" font-size="18" font-weight="680" fill="#22262D">앱 번역 요청</text>
+    <text x="382" y="855" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">26.3%</text>
+    <text x="18" y="880" font-size="16" font-weight="500" fill="#4D5968" class="n">133 → <tspan fill="#22262D" font-weight="650">98 ms</tspan></text>
+    <rect x="18" y="894" width="364" height="11" fill="#A3ACB7" data-series="before"/>
+    <g transform="translate(18 911)"><rect width="364" height="11" fill="#BC002D" class="measure" data-series="after" style="transform:scaleX(0.7368);--ratio:0.7368;--delay:0.24s"/></g>
+    <text x="18" y="942" font-size="13.5" font-weight="500" fill="#5E6877">두 번째 요청부터 · iOS 앱(HTTP keep-alive)</text>
+    <text x="18" y="962" font-size="13.5" font-weight="500" fill="#5E6877">앱 전체가 HTTPS 연결을 공유</text>
+  </g>
+  <g id="notes">
+    <rect x="0" y="974" width="400" height="156" fill="#F6F7F9"/>
+    <text x="18" y="1004" font-size="12.5" font-weight="510" fill="#5E6877">2026.11.29 서울 · Chrome 5초 간격 9회 중앙값</text>
+    <text x="18" y="1026" font-size="12.5" font-weight="510" fill="#5E6877">개선 전은 직전 배포(iad1 · 워싱턴 D.C.)</text>
+    <text x="18" y="1048" font-size="12.5" font-weight="510" fill="#5E6877">다시 듣기: 9분 안에는 토큰 요청 없음</text>
+    <text x="18" y="1070" font-size="12.5" font-weight="510" fill="#5E6877">앱 keep-alive: Mac curl 7회 중앙값</text>
+    <text x="18" y="1092" font-size="12.5" font-weight="510" fill="#5E6877">하단 탭 전환 시간은 측정·검증 기록에 따로 적음</text>
+  </g>
+</svg>

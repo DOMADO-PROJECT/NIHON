@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="658" viewBox="0 0 400 658" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">NIHON · 음원 요청 시점을 옮겨 줄인 재생 대기</title>
+  <desc id="desc">기존 구현은 재생 버튼을 눌러야 MP3를 요청했습니다. 최적화한 구현은 회화가 보이거나 MY에서 목소리를 고를 때 음원을 요청하고, 누르면 준비한 오디오로 재생합니다. 버튼을 누른 뒤 재생이 시작되기까지 중앙값은 내 말 325ms에서 11ms, 상대 말 323ms에서 14ms, MY 예문 356ms에서 46ms였습니다. 로컬 Chrome에서 MP3 요청을 300ms 늦추고 각 조건을 다섯 번 측정했습니다.</desc>
+  <style>text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.35px}
+    .en {font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:1.15px}
+    .n {font-family:"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.75px}
+    .signal,.focus {opacity:0;pointer-events:none}
+    @media (prefers-reduced-motion:no-preference) {
+      .signal {stroke-dasharray:13 110;animation:travel 5.8s var(--delay,0s) ease-in-out infinite}
+      .focus {animation:focus 5.8s var(--delay,0s) ease-out infinite;transform-box:fill-box;transform-origin:center}
+    }
+    @keyframes travel {0%,4%{stroke-dashoffset:15;opacity:0}12%{opacity:1}48%{stroke-dashoffset:-101;opacity:1}55%,100%{stroke-dashoffset:-105;opacity:0}}
+    @keyframes focus {0%,6%{opacity:0;transform:scale(.75)}17%{opacity:.52}38%,100%{opacity:0;transform:scale(1.45)}}</style>
+  <defs>
+    <symbol id="app-mark" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#BC002D"/>
+      <path d="M256 65 C358.724 65 442 148.276 442 251 C442 353.724 358.724 437 256 437 C225.344 437 196.411 429.594 170.922 416.333 C167.306 414.439 163 414.267 158.867 415.989 L110.128 438.378 C94.111 445.439 80.333 435.967 84.122 421.844 C85.328 417.711 87.739 414.439 90.667 410.822 L114.433 376.033 C117.878 371.211 117.878 367.25 114.089 362.428 C86.706 330.05 70 291.472 70 251 C70 148.276 153.276 65 256 65Z" fill="#FFFFFF"/>
+      <path d="M195 162C205 164 210 171 207 180C197 224 196 273 204 317C206 328 199 336 189 337C179 338 172 332 170 322C161 271 162 221 173 174C175 164 184 160 195 162Z" fill="#BC002D"/>
+      <path d="M248 177C272 174 304 174 328 177C338 178 343 184 342 194C341 203 335 208 326 208C301 206 275 206 249 209C238 210 232 204 232 194C232 184 238 179 248 177Z" fill="#BC002D"/>
+      <path d="M239 255C246 251 254 253 259 259C264 266 263 272 258 278C254 283 257 289 265 293C280 299 303 300 325 296C337 294 344 300 345 310C346 320 340 327 330 329C297 334 264 332 242 323C222 315 214 304 215 286C215 272 222 259 239 255Z" fill="#BC002D"/>
+    </symbol>
+    <symbol id="wordmark" viewBox="0 0 1080 224">
+      <path d="M18 4H42C48 4 52 6 56 11L162 132V18C162 10.268 168.268 4 176 4H200C207.732 4 214 10.268 214 18V202C214 209.732 207.732 216 200 216H176C170 216 166 214 162 209L56 89V202C56 209.732 49.732 216 42 216H18C10.268 216 4 209.732 4 202V18C4 10.268 10.268 4 18 4Z" fill="#24272D"/>
+      <path d="M286 4H310C317.732 4 324 10.268 324 18V202C324 209.732 317.732 216 310 216H286C278.268 216 272 209.732 272 202V18C272 10.268 278.268 4 286 4Z" fill="#24272D"/>
+      <path d="M396 4H420C427.732 4 434 10.268 434 18V84H530V18C530 10.268 536.268 4 544 4H568C575.732 4 582 10.268 582 18V202C582 209.732 575.732 216 568 216H544C536.268 216 530 209.732 530 202V130H434V202C434 209.732 427.732 216 420 216H396C388.268 216 382 209.732 382 202V18C382 10.268 388.268 4 396 4Z" fill="#24272D"/>
+      <path d="M880 4H904C910 4 914 6 918 11L1024 132V18C1024 10.268 1030.268 4 1038 4H1062C1069.732 4 1076 10.268 1076 18V202C1076 209.732 1069.732 216 1062 216H1038C1032 216 1028 214 1024 209L918 89V202C918 209.732 911.732 216 904 216H880C872.268 216 866 209.732 866 202V18C866 10.268 872.268 4 880 4Z" fill="#24272D"/>
+      <path d="M724 4 C783.646 4 832 52.354 832 112 C832 171.646 783.646 220 724 220 C706.2 220 689.4 215.7 674.6 208 C672.5 206.9 670 206.8 667.6 207.8 L639.3 220.8 C630 224.9 622 219.4 624.2 211.2 C624.9 208.8 626.3 206.9 628 204.8 L641.8 184.6 C643.8 181.8 643.8 179.5 641.6 176.7 C625.7 157.9 616 135.5 616 112 C616 52.354 664.354 4 724 4Z" fill="#BC002D"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="400" height="658" rx="0" fill="#FFFFFF"/>
+  <g id="diagram-header">
+    <use href="#app-mark" x="18" y="18" width="25" height="25" color="#22262D"/>
+    <use href="#wordmark" x="50" y="23" width="70" height="15" color="#22262D"/>
+    <text x="133" y="35" font-size="11" font-weight="700" fill="#BC002D" text-anchor="start" class="en">PERFORMANCE</text>
+    <text x="382" y="35" font-size="12" font-weight="520" fill="#5E6877" text-anchor="end">탭부터 첫 소리까지</text>
+    <path d="M18 56H382" fill="none" stroke="#D5DAE0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="result">
+    <text x="18" y="95" font-size="24" font-weight="720" fill="#22262D" text-anchor="start">MP3 요청을 문장이 뜰 때로</text>
+    <text x="18" y="126" font-size="24" font-weight="720" fill="#22262D" text-anchor="start">앞당겼습니다</text>
+    <text x="18" y="192" font-size="53" font-weight="710" fill="#BC002D" text-anchor="start" class="n">314 ms</text>
+    <text x="217" y="169" font-size="17" font-weight="650" fill="#22262D" text-anchor="start">‘두 명이에요.’</text>
+    <text x="217" y="192" font-size="16.5" font-weight="550" fill="#4D5968" text-anchor="start">첫 재생 대기 단축</text>
+  </g>
+  <g id="tap-timeline">
+    <text x="25" y="236" font-size="15" font-weight="590" fill="#4D5968" text-anchor="start">문장 표시</text>
+    <text x="256" y="236" font-size="16" font-weight="700" fill="#22262D" text-anchor="middle">재생 버튼 탭</text>
+    <path d="M29 246v159" fill="none" stroke="#CED4DB" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+    <path d="M256 246v166" fill="none" stroke="#687482" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+    <text x="41" y="285" font-size="17" font-weight="620" fill="#22262D" text-anchor="start">기존 · 탭에서 요청</text>
+    <path d="M29 306H256" fill="none" stroke="#DADEE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256 306H348.2" fill="none" stroke="#657080" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="256" cy="306" r="4" fill="#56606D"/>
+    <text x="261" y="295" font-size="13.5" font-weight="590" fill="#4D5968" text-anchor="start">MP3 요청</text>
+    <path d="M348.2 300l9 6-9 6Z" fill="#22262D" stroke="white" stroke-width="1.1" stroke-linejoin="round"/>
+    <text x="369" y="334" font-size="18" font-weight="650" fill="#22262D" text-anchor="end" class="n">325 ms</text>
+    <text x="41" y="369" font-size="17" font-weight="640" fill="#BC002D" text-anchor="start">최적화 · 문장이 뜰 때 요청</text>
+    <path d="M29 391H256" fill="none" stroke="#D99CAB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+    <path d="M29 391H256" fill="none" stroke="#BC002D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="signal" pathLength="100" style="--delay:.4s"/>
+    <circle cx="29" cy="391" r="4.8" fill="#BC002D"/>
+    <circle cx="29" cy="391" r="10" fill="none" stroke="#BC002D" stroke-width="2" class="focus" style="--delay:0s"/>
+    <text x="29" y="417" font-size="14" font-weight="610" fill="#BC002D" text-anchor="start">MP3 요청</text>
+    <path d="M256 391H259.12" fill="none" stroke="#BC002D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M259.12 385l9 6-9 6Z" fill="#BC002D" stroke="white" stroke-width="1.1" stroke-linejoin="round"/>
+    <circle cx="263.12" cy="391" r="9" fill="none" stroke="#BC002D" stroke-width="2" class="focus" style="--delay:2.4s"/>
+    <text x="275.12" y="397" font-size="19" font-weight="680" fill="#BC002D" text-anchor="start" class="n">11 ms</text>
+    <text x="378" y="426" font-size="13.5" font-weight="510" fill="#5E6877" text-anchor="end">▶ 재생 시작</text>
+  </g>
+  <g id="measurements">
+    <rect x="0" y="445" width="400" height="213" rx="0" fill="#F6F7F9"/>
+    <text x="18" y="477" font-size="16" font-weight="570" fill="#4D5968" text-anchor="start">내 말 · 호노카</text>
+    <text x="382" y="477" font-size="21" font-weight="660" fill="#22262D" text-anchor="end" class="n">325 → 11 ms</text>
+    <text x="18" y="516" font-size="16" font-weight="570" fill="#4D5968" text-anchor="start">상대 말 · 쇼조 박사</text>
+    <text x="382" y="516" font-size="21" font-weight="660" fill="#22262D" text-anchor="end" class="n">323 → 14 ms</text>
+    <text x="18" y="555" font-size="16" font-weight="570" fill="#4D5968" text-anchor="start">MY 미리 듣기 · 아이다 시게루</text>
+    <text x="382" y="555" font-size="21" font-weight="660" fill="#22262D" text-anchor="end" class="n">356 → 46 ms</text>
+    <path d="M18 579h364" fill="none" stroke="#D5DAE0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="18" y="606" font-size="14.7" font-weight="510" fill="#5E6877" text-anchor="start">로컬 Chrome · MP3 요청 300 ms 지연 · 각 5회 중앙값</text>
+    <text x="18" y="630" font-size="14.7" font-weight="510" fill="#5E6877" text-anchor="start">문장 표시 또는 목소리 선택 후 800 ms 대기</text>
+  </g>
+</svg>

@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="791" viewBox="0 0 1024 791" preserveAspectRatio="none" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">NIHON · 두 인식기로 함께 들어 높인 상대 말 인식률</title>
+  <desc id="desc">iOS 앱의 대화 탭은 같은 소리를 Apple의 기존 인식기와 iOS 26의 새 인식기로 함께 듣고, 말이 끝나면 새 인식기의 글을 먼저 쓰고, 일본어는 그 글이 수록 문장이 아니면 기존 글과 다른 후보에서도 찾습니다. 수록된 상대 일본어 253문장을 목소리 두 명으로 만든 506개에서 맞는 번역이 바로 뜬 비율은 조용한 곳에서 90.1%에서 97.4%, 울리는 곳에서 80.6%에서 96.8%, 여덟 명의 말소리를 섞은 시끄러운 곳에서 35.0%에서 89.5%로 올랐습니다. 엉뚱한 수록 번역이 뜬 말은 세 조건을 더해 10개에서 0개가 됐고, 시끄러운 곳에서 맞는 답 후보가 뜬 비율은 35.9%에서 90.0%, 조용한 곳에서 내가 말한 한국어 350개의 번역이 바로 뜬 비율은 37.1%에서 53.1%로 올랐습니다. 합성한 목소리를 Mac에서 들려준 결과이고 아이폰 마이크로 잰 값이 아닙니다. 파형은 시험에 쓴 ‘頭を守ってください。’(머리를 보호하세요.) 음원의 실제 크기 변화입니다. 파형이 왼쪽부터 짙어진 뒤 빨간 막대가 기존 길이에서 늘어나는 움직임을 12초마다 반복하며, 늘어나는 중간 길이는 측정값이 아닙니다. 동작 줄이기 설정에서는 마지막 모습만 보여 줍니다.</desc>
+  <metadata>{"measured": "2026-12-23", "device": "Mac (M4 Pro), audio files fed to the recognizers", "app": "iOS 7.4.0", "before": "DictationTranscriber (Apple documents it as the SFSpeechRecognizer model) + 253 Japanese contextual strings", "after": "the same + SpeechTranscriber .transcriptionWithAlternatives, chosen by Catalog.pickHeard", "metric": "utterances whose recognized text opened the right built-in translation", "partner_ja": {"utterances": 506, "sentences": 253, "voices": 2, "quiet": [456, 493], "echo": [408, 490], "noisy": [177, 453], "wrong_translation": {"quiet": [0, 0], "echo": [6, 0], "noisy": [4, 0]}}, "reply_options": {"utterances": 498, "noisy": [179, 448]}, "traveler_ko": {"utterances": 350, "voices": 5, "quiet": [130, 186]}, "echo": "RT 0.5 s, direct = reverberant level, 250-8000 Hz", "noise": "echo + eight talkers 10 dB below", "animation": {"cycle_seconds": 12, "reduced_motion": "static final values"}}</metadata>
+  <style>text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.35px}
+    .en {font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:1.15px}
+    .n {font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+    .halo {paint-order:stroke;stroke:#FFFFFF;stroke-width:5px;stroke-linejoin:round}
+    .wave {fill:none;stroke:#5E6877;stroke-width:2.6;stroke-linecap:round}
+    .veil {opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+    .gain {transform-box:fill-box;transform-origin:0 50%}
+    @media (prefers-reduced-motion:no-preference) {
+      .veil {animation:hear 12s var(--delay) infinite both}
+      .gain {animation:gain 12s var(--delay) infinite both}
+    }
+    /* 숫자는 고정한다. 파형을 다 들은 뒤 막대가 기존 길이에서 늘어나며, 중간 길이는 측정값이 아니다. */
+    @keyframes hear {0%{opacity:0;transform:none}3%{opacity:.72;transform:none;animation-timing-function:linear}23%{opacity:.72;transform:scaleX(0)}23.1%,100%{opacity:0;transform:scaleX(0)}}
+    @keyframes gain {0%{opacity:1;transform:none}3%{opacity:0;transform:none}3.1%{opacity:0;transform:scaleX(0)}25%{opacity:0;transform:scaleX(0)}25.1%{opacity:1;transform:scaleX(0);animation-timing-function:cubic-bezier(.23,1,.32,1)}44%,100%{opacity:1;transform:none}}
+    :root {display:block;max-width:100%;height:auto;margin-inline:auto}
+    .portrait-layout {display:none}
+    /* 단독 SVG에서만 모바일 배치로 전환하고 README에서는 picture가 파일을 고른다. */
+    @media (scripting:enabled) and (max-device-width:640px) and (min-height:460px),
+           (scripting:enabled) and (max-width:640px) and (min-height:460px) {
+      :root {width:100vw;max-width:none;height:259.0vw}
+      .wide-layout {display:none}
+      .portrait-layout {display:inline}
+    }
+  </style>
+  <defs>
+    <symbol id="app-mark" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#BC002D"/>
+      <path d="M256 65 C358.724 65 442 148.276 442 251 C442 353.724 358.724 437 256 437 C225.344 437 196.411 429.594 170.922 416.333 C167.306 414.439 163 414.267 158.867 415.989 L110.128 438.378 C94.111 445.439 80.333 435.967 84.122 421.844 C85.328 417.711 87.739 414.439 90.667 410.822 L114.433 376.033 C117.878 371.211 117.878 367.25 114.089 362.428 C86.706 330.05 70 291.472 70 251 C70 148.276 153.276 65 256 65Z" fill="#FFFFFF"/>
+      <path d="M195 162C205 164 210 171 207 180C197 224 196 273 204 317C206 328 199 336 189 337C179 338 172 332 170 322C161 271 162 221 173 174C175 164 184 160 195 162Z" fill="#BC002D"/>
+      <path d="M248 177C272 174 304 174 328 177C338 178 343 184 342 194C341 203 335 208 326 208C301 206 275 206 249 209C238 210 232 204 232 194C232 184 238 179 248 177Z" fill="#BC002D"/>
+      <path d="M239 255C246 251 254 253 259 259C264 266 263 272 258 278C254 283 257 289 265 293C280 299 303 300 325 296C337 294 344 300 345 310C346 320 340 327 330 329C297 334 264 332 242 323C222 315 214 304 215 286C215 272 222 259 239 255Z" fill="#BC002D"/>
+    </symbol>
+    <symbol id="wordmark" viewBox="0 0 1080 224">
+      <path d="M18 4H42C48 4 52 6 56 11L162 132V18C162 10.268 168.268 4 176 4H200C207.732 4 214 10.268 214 18V202C214 209.732 207.732 216 200 216H176C170 216 166 214 162 209L56 89V202C56 209.732 49.732 216 42 216H18C10.268 216 4 209.732 4 202V18C4 10.268 10.268 4 18 4Z" fill="#24272D"/>
+      <path d="M286 4H310C317.732 4 324 10.268 324 18V202C324 209.732 317.732 216 310 216H286C278.268 216 272 209.732 272 202V18C272 10.268 278.268 4 286 4Z" fill="#24272D"/>
+      <path d="M396 4H420C427.732 4 434 10.268 434 18V84H530V18C530 10.268 536.268 4 544 4H568C575.732 4 582 10.268 582 18V202C582 209.732 575.732 216 568 216H544C536.268 216 530 209.732 530 202V130H434V202C434 209.732 427.732 216 420 216H396C388.268 216 382 209.732 382 202V18C382 10.268 388.268 4 396 4Z" fill="#24272D"/>
+      <path d="M880 4H904C910 4 914 6 918 11L1024 132V18C1024 10.268 1030.268 4 1038 4H1062C1069.732 4 1076 10.268 1076 18V202C1076 209.732 1069.732 216 1062 216H1038C1032 216 1028 214 1024 209L918 89V202C918 209.732 911.732 216 904 216H880C872.268 216 866 209.732 866 202V18C866 10.268 872.268 4 880 4Z" fill="#24272D"/>
+      <path d="M724 4 C783.646 4 832 52.354 832 112 C832 171.646 783.646 220 724 220 C706.2 220 689.4 215.7 674.6 208 C672.5 206.9 670 206.8 667.6 207.8 L639.3 220.8 C630 224.9 622 219.4 624.2 211.2 C624.9 208.8 626.3 206.9 628 204.8 L641.8 184.6 C643.8 181.8 643.8 179.5 641.6 176.7 C625.7 157.9 616 135.5 616 112 C616 52.354 664.354 4 724 4Z" fill="#BC002D"/>
+    </symbol>
+  </defs>
+  <g class="wide-layout">
+  <rect width="1024" height="791" fill="#FFFFFF"/>
+  <g id="diagram-header">
+    <use href="#app-mark" x="32" y="20" width="29" height="29"/>
+    <use href="#wordmark" x="68" y="25" width="90" height="19"/>
+    <text x="180" y="40" font-size="13" font-weight="700" fill="#BC002D" class="en">PERFORMANCE</text>
+    <text x="992" y="40" font-size="15" font-weight="520" fill="#5E6877" text-anchor="end">상대 말 알아듣기 · iOS 앱</text>
+    <path d="M32 66H992" fill="none" stroke="#D5DAE0" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="result">
+    <text x="32" y="121" font-size="31" font-weight="720" fill="#22262D">두 인식기로 함께 들어 시끄러운 곳에서도 알아듣습니다</text>
+    <text x="32" y="160" font-size="19" font-weight="520" fill="#4D5968">새 인식기의 글을 먼저 쓰고, 기존 글과 다른 후보에서도 찾습니다.</text>
+    <text x="992" y="130" font-size="58" font-weight="710" fill="#BC002D" text-anchor="end" class="n">2.6배</text>
+    <text x="992" y="160" font-size="18" font-weight="590" fill="#4D5968" text-anchor="end">시끄러운 곳에서 바로 뜬 번역</text>
+  </g>
+  <g id="legend">
+    <rect x="32" y="196" width="11" height="11" fill="#A3ACB7"/><text x="51" y="206" font-size="15" font-weight="550" fill="#4D5968">기존 인식기만</text>
+    <rect x="172" y="196" width="11" height="11" fill="#BC002D"/><text x="191" y="206" font-size="15" font-weight="550" fill="#4D5968">기존 인식기와 새 인식기 함께</text>
+    <text x="992" y="206" font-size="15" font-weight="550" fill="#4D5968" text-anchor="end">상대 일본어 506개</text>
+    <text x="32" y="240" font-size="14" font-weight="550" fill="#5E6877">시험한 소리 · 같은 문장의 실제 파형</text>
+    <text x="420" y="240" font-size="14" font-weight="550" fill="#5E6877">맞는 번역이 바로 뜬 비율 (%)</text>
+    <text x="992" y="240" font-size="14" font-weight="550" fill="#5E6877" text-anchor="end">늘어난 폭</text>
+    <path d="M32 252H992" stroke="#D5DAE0" stroke-width="1"/>
+  </g>
+  <path d="M420 254V606" stroke="#8B95A1" stroke-width="1"/>
+  <path d="M620 254V606M820 254V606" fill="none" stroke="#E6E9ED" stroke-width="1" stroke-dasharray="3 6"/>
+  <g id="metric-quiet" data-before="456" data-after="493" data-total="506">
+    <text x="32" y="286" font-size="20" font-weight="680" fill="#22262D">조용한 곳</text>
+    <text x="32" y="310" font-size="14.5" font-weight="500" fill="#5E6877">깨끗한 소리 그대로</text>
+    <path d="M34.3 341.0v0.0M38.8 341.0v0.0M43.4 341.0v0.0M47.9 341.0v0.0M52.5 341.0v0.0M57.0 341.0v0.0M61.5 341.0v0.0M66.1 341.0v0.0M70.6 341.0v0.0M75.2 341.0v0.0M79.7 341.0v0.0M84.3 337.3v7.4M88.8 331.0v20.0M93.4 339.6v2.9M97.9 340.1v1.8M102.5 327.3v27.4M107.0 330.6v20.7M111.5 329.2v23.7M116.1 329.0v24.0M120.6 329.9v22.1M125.2 330.4v21.2M129.7 329.9v22.2M134.3 330.1v21.7M138.8 328.8v24.5M143.4 328.0v26.0M147.9 326.8v28.3M152.5 325.3v31.4M157.0 328.1v25.8M161.5 334.8v12.3M166.1 341.0v0.0M170.6 336.0v10.0M175.2 330.3v21.4M179.7 341.0v0.0M184.3 340.7v0.6M188.8 334.1v13.8M193.4 339.3v3.3M197.9 333.4v15.2M202.5 336.9v8.2M207.0 334.6v12.8M211.5 336.7v8.6M216.1 334.4v13.2M220.6 334.7v12.6M225.2 337.9v6.1M229.7 341.0v0.0M234.3 341.0v0.0M238.8 341.0v0.0M243.4 341.0v0.0M247.9 341.0v0.0M252.5 341.0v0.0M257.0 341.0v0.0M261.5 341.0v0.0M266.1 341.0v0.0M270.6 341.0v0.0M275.2 341.0v0.0M279.7 341.0v0.0M284.3 341.0v0.0M288.8 341.0v0.0M293.4 341.0v0.0M297.9 341.0v0.0M302.5 341.0v0.0M307.0 341.0v0.0M311.5 341.0v0.0M316.1 341.0v0.0M320.6 341.0v0.0M325.2 341.0v0.0M329.7 341.0v0.0" class="wave"/>
+    <rect x="30" y="322" width="304" height="38" fill="#FFFFFF" class="veil" style="--delay:0.00s"/>
+    <rect x="420" y="278" width="360.5" height="13" fill="#A3ACB7"/>
+    <path d="M783.5 306.5H809.7" fill="none" stroke="#D99CAB" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <rect x="420" y="300" width="362.0" height="13" fill="#BC002D"/>
+    <rect x="780.5" y="300" width="29.2" height="13" fill="#BC002D" class="gain" style="--delay:0.00s"/>
+    <text x="788.5" y="289.5" font-size="15" font-weight="620" fill="#4D5968" class="n halo">90.1</text>
+    <text x="817.7" y="311.5" font-size="16" font-weight="700" fill="#BC002D" class="n halo">97.4</text>
+    <text x="420" y="340" font-size="14.5" font-weight="500" fill="#5E6877">456 → <tspan fill="#22262D" font-weight="650">493개</tspan></text>
+    <text x="992" y="307" font-size="30" font-weight="700" fill="#BC002D" text-anchor="end" class="n">+7.3<tspan font-size="21">%p</tspan></text>
+  </g>
+  <path d="M32 370H992" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="metric-echo" data-before="408" data-after="490" data-total="506">
+    <text x="32" y="404" font-size="20" font-weight="680" fill="#22262D">울리는 곳</text>
+    <text x="32" y="428" font-size="14.5" font-weight="500" fill="#5E6877">울림이 0.5초 남는 소리</text>
+    <path d="M34.3 459.0v0.0M38.8 459.0v0.0M43.4 459.0v0.0M47.9 459.0v0.0M52.5 459.0v0.0M57.0 459.0v0.0M61.5 459.0v0.0M66.1 459.0v0.0M70.6 459.0v0.0M75.2 459.0v0.0M79.7 459.0v0.0M84.3 456.2v5.5M88.8 451.5v15.0M93.4 454.9v8.2M97.9 457.2v3.5M102.5 447.0v24.0M107.0 444.9v28.2M111.5 446.8v24.3M116.1 443.4v31.2M120.6 443.4v31.2M125.2 446.5v25.1M129.7 446.7v24.7M134.3 449.6v18.9M138.8 445.8v26.4M143.4 447.1v23.9M147.9 447.8v22.4M152.5 450.4v17.3M157.0 443.3v31.4M161.5 449.3v19.4M166.1 455.2v7.7M170.6 455.2v7.7M175.2 447.8v22.5M179.7 453.6v10.9M184.3 457.7v2.7M188.8 454.2v9.6M193.4 456.4v5.1M197.9 452.6v12.8M202.5 455.8v6.4M207.0 456.4v5.2M211.5 455.4v7.1M216.1 451.9v14.2M220.6 452.2v13.7M225.2 454.9v8.2M229.7 457.1v3.7M234.3 458.7v0.7M238.8 459.0v0.0M243.4 459.0v0.0M247.9 459.0v0.0M252.5 459.0v0.0M257.0 459.0v0.0M261.5 459.0v0.0M266.1 459.0v0.0M270.6 459.0v0.0M275.2 459.0v0.0M279.7 459.0v0.0M284.3 459.0v0.0M288.8 459.0v0.0M293.4 459.0v0.0M297.9 459.0v0.0M302.5 459.0v0.0M307.0 459.0v0.0M311.5 459.0v0.0M316.1 459.0v0.0M320.6 459.0v0.0M325.2 459.0v0.0M329.7 459.0v0.0" class="wave"/>
+    <rect x="30" y="440" width="304" height="38" fill="#FFFFFF" class="veil" style="--delay:0.18s"/>
+    <rect x="420" y="396" width="322.5" height="13" fill="#A3ACB7"/>
+    <path d="M745.5 424.5H807.4" fill="none" stroke="#D99CAB" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <rect x="420" y="418" width="324.0" height="13" fill="#BC002D"/>
+    <rect x="742.5" y="418" width="64.8" height="13" fill="#BC002D" class="gain" style="--delay:0.18s"/>
+    <text x="750.5" y="407.5" font-size="15" font-weight="620" fill="#4D5968" class="n halo">80.6</text>
+    <text x="815.4" y="429.5" font-size="16" font-weight="700" fill="#BC002D" class="n halo">96.8</text>
+    <text x="420" y="458" font-size="14.5" font-weight="500" fill="#5E6877">408 → <tspan fill="#22262D" font-weight="650">490개</tspan></text>
+    <text x="992" y="425" font-size="30" font-weight="700" fill="#BC002D" text-anchor="end" class="n">+16.2<tspan font-size="21">%p</tspan></text>
+  </g>
+  <path d="M32 488H992" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="metric-noisy" data-before="177" data-after="453" data-total="506">
+    <text x="32" y="522" font-size="20" font-weight="680" fill="#22262D">시끄러운 곳</text>
+    <text x="32" y="546" font-size="14.5" font-weight="500" fill="#5E6877">울리는 소리에 여덟 명의 말소리를 섞음</text>
+    <path d="M34.3 575.4v3.1M38.8 574.3v5.5M43.4 574.2v5.6M47.9 575.6v2.8M52.5 575.6v2.9M57.0 575.2v3.5M61.5 576.0v2.1M66.1 575.1v3.7M70.6 575.8v2.4M75.2 574.7v4.7M79.7 576.0v2.0M84.3 573.8v6.5M88.8 569.0v16.0M93.4 571.9v10.2M97.9 572.9v8.1M102.5 564.9v24.2M107.0 562.4v29.1M111.5 564.9v24.2M116.1 561.4v31.3M120.6 561.3v31.4M125.2 564.2v25.5M129.7 564.6v24.9M134.3 567.4v19.1M138.8 563.8v26.3M143.4 564.7v24.5M147.9 565.7v22.6M152.5 567.8v18.3M157.0 561.5v31.1M161.5 566.1v21.9M166.1 572.8v8.3M170.6 571.6v10.8M175.2 564.4v25.2M179.7 570.0v14.0M184.3 574.2v5.7M188.8 571.4v11.2M193.4 572.5v8.9M197.9 570.0v14.0M202.5 572.9v8.2M207.0 573.7v6.7M211.5 573.1v7.9M216.1 569.8v14.4M220.6 570.1v13.9M225.2 572.6v8.9M229.7 574.5v5.0M234.3 576.2v1.6M238.8 576.1v1.7M243.4 574.1v5.8M247.9 574.3v5.4M252.5 574.4v5.2M257.0 574.6v4.9M261.5 573.7v6.5M266.1 574.1v5.8M270.6 574.3v5.3M275.2 575.7v2.7M279.7 575.9v2.3M284.3 575.1v3.7M288.8 575.4v3.3M293.4 574.5v5.0M297.9 573.9v6.1M302.5 575.8v2.4M307.0 576.3v1.4M311.5 577.0v0.0M316.1 576.6v0.8M320.6 575.8v2.4M325.2 575.4v3.2M329.7 575.7v2.6" class="wave"/>
+    <rect x="30" y="558" width="304" height="38" fill="#FFFFFF" class="veil" style="--delay:0.36s"/>
+    <rect x="420" y="514" width="139.9" height="13" fill="#A3ACB7"/>
+    <path d="M562.9 542.5H778.1" fill="none" stroke="#D99CAB" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <rect x="420" y="536" width="141.4" height="13" fill="#BC002D"/>
+    <rect x="559.9" y="536" width="218.2" height="13" fill="#BC002D" class="gain" style="--delay:0.36s"/>
+    <text x="567.9" y="525.5" font-size="15" font-weight="620" fill="#4D5968" class="n halo">35.0</text>
+    <text x="786.1" y="547.5" font-size="16" font-weight="700" fill="#BC002D" class="n halo">89.5</text>
+    <text x="420" y="576" font-size="14.5" font-weight="500" fill="#5E6877">177 → <tspan fill="#22262D" font-weight="650">453개</tspan></text>
+    <text x="992" y="543" font-size="30" font-weight="700" fill="#BC002D" text-anchor="end" class="n">+54.5<tspan font-size="21">%p</tspan></text>
+  </g>
+  <text x="420" y="626" font-size="13" font-weight="400" fill="#5E6877" text-anchor="middle" class="n">0</text><text x="620" y="626" font-size="13" font-weight="400" fill="#5E6877" text-anchor="middle" class="n">50</text><text x="820" y="626" font-size="13" font-weight="400" fill="#5E6877" text-anchor="middle" class="n">100</text>
+  <g id="also">
+    <rect x="0" y="642" width="1024" height="149" fill="#F6F7F9"/>
+    <text x="32" y="681" font-size="18" font-weight="625" fill="#4D5968">1,518개 중 엉뚱한 번역</text>
+    <text x="32" y="718" font-size="31" font-weight="680" fill="#22262D" class="n">10 → 0개</text>
+    <text x="371" y="681" font-size="18" font-weight="625" fill="#4D5968">시끄러운 곳에서 맞는 답 후보</text>
+    <text x="371" y="718" font-size="31" font-weight="680" fill="#22262D" class="n">35.9 → 90.0%</text>
+    <text x="710" y="681" font-size="18" font-weight="625" fill="#4D5968">조용한 곳에서 내 한국어 번역</text>
+    <text x="710" y="718" font-size="31" font-weight="680" fill="#22262D" class="n">37.1 → 53.1%</text>
+    <text x="32" y="766" font-size="16" font-weight="510" fill="#5E6877">합성한 목소리를 Mac에서 들려준 결과 · iOS 26 이상에서 인식 자료를 받으면 두 인식기가 함께 듣습니다</text>
+  </g>
+  </g>
+  <svg class="portrait-layout" width="1024" height="791" viewBox="0 0 400 1036" preserveAspectRatio="none">
+  <rect width="400" height="1036" fill="#FFFFFF"/>
+  <g id="portrait-diagram-header">
+    <use href="#app-mark" x="18" y="18" width="25" height="25"/>
+    <use href="#wordmark" x="50" y="23" width="70" height="15"/>
+    <text x="133" y="35" font-size="11" font-weight="700" fill="#BC002D" class="en">PERFORMANCE</text>
+    <text x="382" y="35" font-size="12" font-weight="520" fill="#5E6877" text-anchor="end">상대 말 알아듣기 · iOS 앱</text>
+    <path d="M18 56H382" fill="none" stroke="#D5DAE0" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="portrait-result">
+    <text x="18" y="95" font-size="24" font-weight="720" fill="#22262D">두 인식기로 함께 들어</text>
+    <text x="18" y="126" font-size="24" font-weight="720" fill="#22262D">시끄러운 곳에서도 알아듣습니다</text>
+    <text x="18" y="152" font-size="15" font-weight="520" fill="#4D5968">새 글을 먼저 쓰고, 기존 글과 후보에서도 찾습니다.</text>
+    <text x="18" y="216" font-size="53" font-weight="710" fill="#BC002D" class="n">2.6배</text>
+    <text x="164" y="193" font-size="16.5" font-weight="650" fill="#22262D">시끄러운 곳에서</text>
+    <text x="164" y="216" font-size="16.5" font-weight="550" fill="#4D5968">바로 뜬 번역</text>
+    <rect x="18" y="243" width="10" height="10" fill="#A3ACB7"/><text x="34" y="252.5" font-size="13.5" font-weight="550" fill="#4D5968">기존 인식기만</text>
+    <rect x="142" y="243" width="10" height="10" fill="#BC002D"/><text x="158" y="252.5" font-size="13.5" font-weight="550" fill="#4D5968">기존 인식기와 새 인식기 함께</text>
+    <text x="18" y="276" font-size="13.5" font-weight="500" fill="#5E6877">상대 일본어 506개에서 맞는 번역이 바로 뜬 비율</text>
+    <path d="M18 290H382" stroke="#D5DAE0" stroke-width="1"/>
+  </g>
+  <g id="portrait-metric-quiet" data-before="456" data-after="493" data-total="506">
+    <text x="18" y="322" font-size="18" font-weight="680" fill="#22262D">조용한 곳</text>
+    <text x="382" y="323" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">+7.3<tspan font-size="16">%p</tspan></text>
+    <text x="18" y="343" font-size="13.5" font-weight="500" fill="#5E6877">깨끗한 소리 그대로</text>
+    <path d="M20.8 372.0v0.0M26.3 372.0v0.0M31.8 372.0v0.0M37.3 372.0v0.0M42.8 372.0v0.0M48.3 372.0v0.0M53.8 372.0v0.0M59.4 372.0v0.0M64.9 372.0v0.0M70.4 372.0v0.0M75.9 372.0v0.0M81.4 368.6v6.8M86.9 362.7v18.6M92.5 370.7v2.6M98.0 371.2v1.5M103.5 359.2v25.6M109.0 362.3v19.4M114.5 360.9v22.1M120.0 360.8v22.4M125.5 361.7v20.7M131.1 362.1v19.8M136.6 361.6v20.7M142.1 361.9v20.3M147.6 360.6v22.9M153.1 359.8v24.3M158.6 358.7v26.5M164.2 357.3v29.4M169.7 359.9v24.1M175.2 366.3v11.4M180.7 372.0v0.0M186.2 367.4v9.2M191.7 362.0v19.9M197.2 372.0v0.0M202.8 371.8v0.4M208.3 365.6v12.9M213.8 370.5v3.0M219.3 364.9v14.1M224.8 368.2v7.6M230.3 366.0v11.9M235.8 368.0v8.0M241.4 365.8v12.3M246.9 366.1v11.7M252.4 369.2v5.6M257.9 372.0v0.0M263.4 372.0v0.0M268.9 372.0v0.0M274.5 372.0v0.0M280.0 372.0v0.0M285.5 372.0v0.0M291.0 372.0v0.0M296.5 372.0v0.0M302.0 372.0v0.0M307.5 372.0v0.0M313.1 372.0v0.0M318.6 372.0v0.0M324.1 372.0v0.0M329.6 372.0v0.0M335.1 372.0v0.0M340.6 372.0v0.0M346.2 372.0v0.0M351.7 372.0v0.0M357.2 372.0v0.0M362.7 372.0v0.0M368.2 372.0v0.0M373.7 372.0v0.0M379.2 372.0v0.0" class="wave"/>
+    <rect x="16" y="354" width="368" height="36" fill="#FFFFFF" class="veil" style="--delay:0.00s"/>
+    <text x="18" y="415" font-size="16" font-weight="500" fill="#4D5968" class="n">90.1 → <tspan fill="#22262D" font-weight="650">97.4%</tspan></text>
+    <text x="382" y="415" font-size="13.5" font-weight="500" fill="#5E6877" text-anchor="end">456 → 493개</text>
+    <rect x="18" y="427" width="328.0" height="11" fill="#A3ACB7"/>
+    <path d="M349.0 449.5H372.6" fill="none" stroke="#D99CAB" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <rect x="18" y="444" width="329.5" height="11" fill="#BC002D"/>
+    <rect x="346.0" y="444" width="26.6" height="11" fill="#BC002D" class="gain" style="--delay:0.00s"/>
+  </g>
+  <path d="M18 474H382" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="portrait-metric-echo" data-before="408" data-after="490" data-total="506">
+    <text x="18" y="506" font-size="18" font-weight="680" fill="#22262D">울리는 곳</text>
+    <text x="382" y="507" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">+16.2<tspan font-size="16">%p</tspan></text>
+    <text x="18" y="527" font-size="13.5" font-weight="500" fill="#5E6877">울림이 0.5초 남는 소리</text>
+    <path d="M20.8 556.0v0.0M26.3 556.0v0.0M31.8 556.0v0.0M37.3 556.0v0.0M42.8 556.0v0.0M48.3 556.0v0.0M53.8 556.0v0.0M59.4 556.0v0.0M64.9 556.0v0.0M70.4 556.0v0.0M75.9 556.0v0.0M81.4 553.5v5.0M86.9 549.0v14.0M92.5 552.2v7.6M98.0 554.4v3.2M103.5 544.8v22.4M109.0 542.8v26.4M114.5 544.6v22.7M120.0 541.4v29.2M125.5 541.4v29.2M131.1 544.3v23.4M136.6 544.5v23.1M142.1 547.2v17.6M147.6 543.6v24.7M153.1 544.8v22.3M158.6 545.5v20.9M164.2 548.0v16.1M169.7 541.3v29.4M175.2 547.0v18.1M180.7 552.5v7.1M186.2 552.5v7.1M191.7 545.5v21.0M197.2 550.9v10.1M202.8 554.8v2.4M208.3 551.6v8.9M213.8 553.7v4.7M219.3 550.0v11.9M224.8 553.1v5.9M230.3 553.7v4.7M235.8 552.7v6.5M241.4 549.4v13.3M246.9 549.6v12.7M252.4 552.2v7.5M257.9 554.3v3.3M263.4 555.8v0.5M268.9 556.0v0.0M274.5 556.0v0.0M280.0 556.0v0.0M285.5 556.0v0.0M291.0 556.0v0.0M296.5 556.0v0.0M302.0 556.0v0.0M307.5 556.0v0.0M313.1 556.0v0.0M318.6 556.0v0.0M324.1 556.0v0.0M329.6 556.0v0.0M335.1 556.0v0.0M340.6 556.0v0.0M346.2 556.0v0.0M351.7 556.0v0.0M357.2 556.0v0.0M362.7 556.0v0.0M368.2 556.0v0.0M373.7 556.0v0.0M379.2 556.0v0.0" class="wave"/>
+    <rect x="16" y="538" width="368" height="36" fill="#FFFFFF" class="veil" style="--delay:0.18s"/>
+    <text x="18" y="599" font-size="16" font-weight="500" fill="#4D5968" class="n">80.6 → <tspan fill="#22262D" font-weight="650">96.8%</tspan></text>
+    <text x="382" y="599" font-size="13.5" font-weight="500" fill="#5E6877" text-anchor="end">408 → 490개</text>
+    <rect x="18" y="611" width="293.5" height="11" fill="#A3ACB7"/>
+    <path d="M314.5 633.5H370.5" fill="none" stroke="#D99CAB" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <rect x="18" y="628" width="295.0" height="11" fill="#BC002D"/>
+    <rect x="311.5" y="628" width="59.0" height="11" fill="#BC002D" class="gain" style="--delay:0.18s"/>
+  </g>
+  <path d="M18 658H382" stroke="#E6E9ED" stroke-width="1"/>
+  <g id="portrait-metric-noisy" data-before="177" data-after="453" data-total="506">
+    <text x="18" y="690" font-size="18" font-weight="680" fill="#22262D">시끄러운 곳</text>
+    <text x="382" y="691" font-size="22" font-weight="700" fill="#BC002D" text-anchor="end" class="n">+54.5<tspan font-size="16">%p</tspan></text>
+    <text x="18" y="711" font-size="13.5" font-weight="500" fill="#5E6877">울리는 소리에 여덟 명의 말소리를 섞음</text>
+    <path d="M20.8 738.6v2.8M26.3 737.5v5.0M31.8 737.4v5.1M37.3 738.8v2.4M42.8 738.7v2.6M48.3 738.4v3.2M53.8 739.1v1.8M59.4 738.3v3.4M64.9 738.9v2.1M70.4 737.9v4.2M75.9 739.1v1.7M81.4 737.0v6.0M86.9 732.5v14.9M92.5 735.3v9.5M98.0 736.2v7.5M103.5 728.7v22.7M109.0 726.4v27.2M114.5 728.7v22.6M120.0 725.4v29.3M125.5 725.3v29.4M131.1 728.1v23.8M136.6 728.4v23.3M142.1 731.1v17.8M147.6 727.7v24.6M153.1 728.5v22.9M158.6 729.4v21.2M164.2 731.5v17.1M169.7 725.5v29.1M175.2 729.8v20.5M180.7 736.2v7.7M186.2 735.0v10.0M191.7 728.2v23.5M197.2 733.5v13.0M202.8 737.4v5.2M208.3 734.8v10.3M213.8 735.9v8.2M219.3 733.5v13.0M224.8 736.2v7.6M230.3 736.9v6.1M235.8 736.4v7.2M241.4 733.3v13.4M246.9 733.6v12.9M252.4 735.9v8.2M257.9 737.7v4.5M263.4 739.3v1.4M268.9 739.3v1.5M274.5 737.3v5.3M280.0 737.5v5.0M285.5 737.6v4.8M291.0 737.8v4.5M296.5 737.0v6.0M302.0 737.3v5.3M307.5 737.6v4.9M313.1 738.8v2.4M318.6 739.0v2.0M324.1 738.3v3.4M329.6 738.5v2.9M335.1 737.7v4.5M340.6 737.2v5.6M346.2 738.9v2.2M351.7 739.4v1.2M357.2 740.0v0.0M362.7 739.7v0.6M368.2 739.0v2.1M373.7 738.6v2.9M379.2 738.9v2.3" class="wave"/>
+    <rect x="16" y="722" width="368" height="36" fill="#FFFFFF" class="veil" style="--delay:0.36s"/>
+    <text x="18" y="783" font-size="16" font-weight="500" fill="#4D5968" class="n">35.0 → <tspan fill="#22262D" font-weight="650">89.5%</tspan></text>
+    <text x="382" y="783" font-size="13.5" font-weight="500" fill="#5E6877" text-anchor="end">177 → 453개</text>
+    <rect x="18" y="795" width="127.3" height="11" fill="#A3ACB7"/>
+    <path d="M148.3 817.5H343.9" fill="none" stroke="#D99CAB" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <rect x="18" y="812" width="128.8" height="11" fill="#BC002D"/>
+    <rect x="145.3" y="812" width="198.5" height="11" fill="#BC002D" class="gain" style="--delay:0.36s"/>
+  </g>
+  <g id="portrait-also">
+    <rect x="0" y="842" width="400" height="194" fill="#F6F7F9"/>
+    <text x="18" y="878" font-size="14.5" font-weight="600" fill="#4D5968">1,518개 중 엉뚱한 번역</text><text x="382" y="879" font-size="19" font-weight="680" fill="#22262D" text-anchor="end" class="n">10 → 0개</text>
+    <text x="18" y="910" font-size="14.5" font-weight="600" fill="#4D5968">시끄러운 곳에서 맞는 답 후보</text><text x="382" y="911" font-size="19" font-weight="680" fill="#22262D" text-anchor="end" class="n">35.9 → 90.0%</text>
+    <text x="18" y="942" font-size="14.5" font-weight="600" fill="#4D5968">조용한 곳에서 내 한국어 번역</text><text x="382" y="943" font-size="19" font-weight="680" fill="#22262D" text-anchor="end" class="n">37.1 → 53.1%</text>
+    <text x="18" y="980" font-size="12.5" font-weight="510" fill="#5E6877">합성한 목소리를 Mac에서 들려준 결과입니다.</text>
+    <text x="18" y="1000" font-size="12.5" font-weight="510" fill="#5E6877">iOS 26 이상에서 인식 자료를 받으면 두 인식기가</text>
+    <text x="18" y="1020" font-size="12.5" font-weight="510" fill="#5E6877">함께 듣습니다. 파형은 시험에 쓴 음원입니다.</text>
+  </g>
+  </svg>
+</svg>

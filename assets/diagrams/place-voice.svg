@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="532" viewBox="0 0 1024 532" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">장소 이름을 한 번 녹음해 세 문장에 잇기</title>
+  <desc id="desc">음성 엔진이 仁川駅을 ‘인천’으로 읽은 것을 목록의 읽기 ‘니가와에키’로 바로잡고, 이름을 한 번 녹음해 길 묻는 세 문장에 잇습니다. 다르게 읽은 757곳을 바로잡았습니다. 9,311곳, 목소리 13종, 세 문장으로 음원 363,129개입니다.</desc>
+  <style>text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.35px}
+    .en {font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:1.15px}
+    .ja {font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;letter-spacing:0}
+    @media (prefers-reduced-motion:no-preference) {
+      .say,.put {animation:14s infinite}
+      .fix {animation:fix 14s infinite}
+      .bars rect {transform-box:fill-box;transform-origin:50% 50%;animation:bar 14s infinite}
+      .bars rect:nth-child(2n) {animation-name:bar2}
+      .put {transform-box:fill-box;transform-origin:50% 50%}
+      .p1 {animation-name:p1} .p2 {animation-name:p2} .p3 {animation-name:p3}
+    }
+    @keyframes fix {0%,5.8%{opacity:0;transform:translateY(-4px)}8.4%,98%{opacity:1;transform:none}100%{opacity:0}}
+    @keyframes bar {0%,12.9%,15.4%,18%,20.6%,100%{transform:none}14.1%,16.7%,19.3%{transform:scaleY(.4)}}
+    @keyframes bar2 {0%,12.9%,15.4%,18%,20.6%,100%{transform:scaleY(.6)}14.1%,16.7%,19.3%{transform:none}}
+    @keyframes p1 {0%,21.9%{opacity:0;transform:translateX(-14px)}24.4%,98%{opacity:1;transform:none}100%{opacity:0}}
+    @keyframes p2 {0%,25.7%{opacity:0;transform:translateX(-14px)}28.3%,98%{opacity:1;transform:none}100%{opacity:0}}
+    @keyframes p3 {0%,29.6%{opacity:0;transform:translateX(-14px)}32.1%,98%{opacity:1;transform:none}100%{opacity:0}}</style>
+  <defs>
+    <symbol id="app-mark" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#BC002D"/>
+      <path d="M256 65 C358.724 65 442 148.276 442 251 C442 353.724 358.724 437 256 437 C225.344 437 196.411 429.594 170.922 416.333 C167.306 414.439 163 414.267 158.867 415.989 L110.128 438.378 C94.111 445.439 80.333 435.967 84.122 421.844 C85.328 417.711 87.739 414.439 90.667 410.822 L114.433 376.033 C117.878 371.211 117.878 367.25 114.089 362.428 C86.706 330.05 70 291.472 70 251 C70 148.276 153.276 65 256 65Z" fill="#FFFFFF"/>
+      <path d="M195 162C205 164 210 171 207 180C197 224 196 273 204 317C206 328 199 336 189 337C179 338 172 332 170 322C161 271 162 221 173 174C175 164 184 160 195 162Z" fill="#BC002D"/>
+      <path d="M248 177C272 174 304 174 328 177C338 178 343 184 342 194C341 203 335 208 326 208C301 206 275 206 249 209C238 210 232 204 232 194C232 184 238 179 248 177Z" fill="#BC002D"/>
+      <path d="M239 255C246 251 254 253 259 259C264 266 263 272 258 278C254 283 257 289 265 293C280 299 303 300 325 296C337 294 344 300 345 310C346 320 340 327 330 329C297 334 264 332 242 323C222 315 214 304 215 286C215 272 222 259 239 255Z" fill="#BC002D"/>
+    </symbol>
+    <symbol id="wordmark" viewBox="0 0 1080 224">
+      <path d="M18 4H42C48 4 52 6 56 11L162 132V18C162 10.268 168.268 4 176 4H200C207.732 4 214 10.268 214 18V202C214 209.732 207.732 216 200 216H176C170 216 166 214 162 209L56 89V202C56 209.732 49.732 216 42 216H18C10.268 216 4 209.732 4 202V18C4 10.268 10.268 4 18 4Z" fill="#24272D"/>
+      <path d="M286 4H310C317.732 4 324 10.268 324 18V202C324 209.732 317.732 216 310 216H286C278.268 216 272 209.732 272 202V18C272 10.268 278.268 4 286 4Z" fill="#24272D"/>
+      <path d="M396 4H420C427.732 4 434 10.268 434 18V84H530V18C530 10.268 536.268 4 544 4H568C575.732 4 582 10.268 582 18V202C582 209.732 575.732 216 568 216H544C536.268 216 530 209.732 530 202V130H434V202C434 209.732 427.732 216 420 216H396C388.268 216 382 209.732 382 202V18C382 10.268 388.268 4 396 4Z" fill="#24272D"/>
+      <path d="M880 4H904C910 4 914 6 918 11L1024 132V18C1024 10.268 1030.268 4 1038 4H1062C1069.732 4 1076 10.268 1076 18V202C1076 209.732 1069.732 216 1062 216H1038C1032 216 1028 214 1024 209L918 89V202C918 209.732 911.732 216 904 216H880C872.268 216 866 209.732 866 202V18C866 10.268 872.268 4 880 4Z" fill="#24272D"/>
+      <path d="M724 4 C783.646 4 832 52.354 832 112 C832 171.646 783.646 220 724 220 C706.2 220 689.4 215.7 674.6 208 C672.5 206.9 670 206.8 667.6 207.8 L639.3 220.8 C630 224.9 622 219.4 624.2 211.2 C624.9 208.8 626.3 206.9 628 204.8 L641.8 184.6 C643.8 181.8 643.8 179.5 641.6 176.7 C625.7 157.9 616 135.5 616 112 C616 52.354 664.354 4 724 4Z" fill="#BC002D"/>
+    </symbol>
+  </defs>
+  <rect width="1024" height="532" fill="#FFF"/>
+  <use href="#app-mark" x="32" y="20" width="29" height="29"/><use href="#wordmark" x="68" y="25" width="90" height="19"/><text x="180" y="40" font-size="13" font-weight="700" fill="#BC002D" text-anchor="start" class="en">PLACE VOICE</text><text x="992" y="40" font-size="15" font-weight="520" fill="#5E6877" text-anchor="end">장소 이름 녹음</text><path d="M32 66H992" stroke="#D5DAE0"/>
+  <text x="32" y="121" font-size="31" font-weight="720" fill="#22262D" text-anchor="start">이름은 한 번 녹음해 세 문장에 잇습니다</text>
+  <text x="32" y="160" font-size="19" font-weight="520" fill="#4D5968" text-anchor="start">길 묻는 문장에서 바뀌는 것은 장소 이름뿐입니다.</text>
+  <text x="992" y="126" font-size="46" font-weight="710" fill="#BC002D" text-anchor="end">약 절반</text>
+  <text x="992" y="160" font-size="18" font-weight="590" fill="#4D5968" text-anchor="end">합성할 소리</text>
+  <text x="32" y="221" font-size="16" font-weight="640" fill="#4D5968" text-anchor="start">읽기부터 맞추고</text>
+  <rect x="32" y="236" width="226" height="204" rx="14" fill="#F6F7F9"/>
+  <text x="145" y="296" font-size="36" font-weight="700" fill="#22262D" text-anchor="middle" class="ja" xml:lang="ja">仁川駅</text>
+  <text x="145" y="340" font-size="21" font-weight="600" fill="#7A8594" text-anchor="middle">인천</text>
+  <path d="M118 333H172" stroke="#7A8594" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="fix"><text x="145" y="382" font-size="24" font-weight="720" fill="#BC002D" text-anchor="middle">니가와에키</text></g>
+  <text x="145" y="416" font-size="15.5" font-weight="540" fill="#4D5968" text-anchor="middle">다르게 읽은 757곳을 바로잡음</text>
+  <path d="M282 331l7 7l-7 7" fill="none" stroke="#A3ACB7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="314" y="221" font-size="16" font-weight="640" fill="#4D5968" text-anchor="start">한 번 녹음하고</text>
+  <rect x="314" y="236" width="176" height="204" rx="14" fill="#BC002D"/>
+  <text x="402" y="306" font-size="32" font-weight="700" fill="#FFF" text-anchor="middle" class="ja" xml:lang="ja">仁川駅</text>
+  <g class="bars" fill="#FFF"><rect x="359.1" y="354.0" width="6" height="16" rx="3.0"/><rect x="370.5" y="345.0" width="6" height="34" rx="3.0"/><rect x="381.9" y="336.0" width="6" height="52" rx="3.0"/><rect x="393.3" y="348.0" width="6" height="28" rx="3.0"/><rect x="404.7" y="339.0" width="6" height="46" rx="3.0"/><rect x="416.1" y="332.0" width="6" height="60" rx="3.0"/><rect x="427.5" y="344.0" width="6" height="36" rx="3.0"/><rect x="438.9" y="352.0" width="6" height="20" rx="3.0"/></g>
+  <path d="M514 331l7 7l-7 7" fill="none" stroke="#A3ACB7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="546" y="221" font-size="16" font-weight="640" fill="#4D5968" text-anchor="start">세 문장에 잇기</text>
+  <rect x="546" y="236" width="446" height="64" rx="12" fill="#F6F7F9"/><g class="put p1"><rect x="558.5" y="242.9" width="73.7" height="28.9" rx="7" fill="#BC002D"/><text x="595.4" y="264.2" font-size="19" font-weight="700" fill="#FFF" text-anchor="middle" class="ja" xml:lang="ja">仁川駅</text></g><text x="638.5" y="264.2" font-size="19" font-weight="560" fill="#22262D" text-anchor="start" class="ja" xml:lang="ja">へはどう行けばいいですか。</text><text x="558.54" y="290.0" font-size="15" font-weight="540" fill="#4D5968" text-anchor="start">니가와역에 가려면 어떻게 가나요?</text>
+  <rect x="546" y="306" width="446" height="64" rx="12" fill="#F6F7F9"/><g class="put p2"><rect x="558.5" y="312.9" width="73.7" height="28.9" rx="7" fill="#BC002D"/><text x="595.4" y="334.2" font-size="19" font-weight="700" fill="#FFF" text-anchor="middle" class="ja" xml:lang="ja">仁川駅</text></g><text x="638.5" y="334.2" font-size="19" font-weight="560" fill="#22262D" text-anchor="start" class="ja" xml:lang="ja">へはこっちで合っていますか。</text><text x="558.54" y="360.0" font-size="15" font-weight="540" fill="#4D5968" text-anchor="start">니가와역에 가려면 이쪽이 맞나요?</text>
+  <rect x="546" y="376" width="446" height="64" rx="12" fill="#F6F7F9"/><text x="558.54" y="404.2" font-size="19" font-weight="560" fill="#22262D" text-anchor="start" class="ja" xml:lang="ja">これは</text><g class="put p3"><rect x="620.8" y="382.9" width="73.7" height="28.9" rx="7" fill="#BC002D"/><text x="657.6" y="404.2" font-size="19" font-weight="700" fill="#FFF" text-anchor="middle" class="ja" xml:lang="ja">仁川駅</text></g><text x="700.8" y="404.2" font-size="19" font-weight="560" fill="#22262D" text-anchor="start" class="ja" xml:lang="ja">に行きますか。</text><text x="558.54" y="430.0" font-size="15" font-weight="540" fill="#4D5968" text-anchor="start">이거 니가와역에 가나요?</text>
+  <rect x="0" y="468" width="1024" height="64" rx="0" fill="#F6F7F9"/>
+  <text x="32" y="506" font-size="18" font-weight="570" fill="#4D5968" text-anchor="start">공항·역·관광지 9,311곳 × 목소리 13종 × 세 문장 = 음원 363,129개</text>
+</svg>
