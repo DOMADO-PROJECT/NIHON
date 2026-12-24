@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="532" viewBox="0 0 1024 532" role="img" aria-labelledby="title desc" xml:lang="ko">
   <title id="title">장소 이름을 한 번 녹음해 세 문장에 잇기</title>
-  <desc id="desc">음성 엔진이 仁川駅을 ‘인천’으로 읽은 것을 목록의 읽기 ‘니가와에키’로 바로잡고, 이름을 한 번 녹음해 길 묻는 세 문장에 잇습니다. 다르게 읽은 757곳을 바로잡았습니다. 9,311곳, 목소리 13종, 세 문장으로 음원 363,129개입니다.</desc>
+  <desc id="desc">음성 엔진이 仁川駅을 ‘인천’으로 읽은 것을 목록의 읽기 ‘니가와에키’로 바로잡고, 이름을 한 번 녹음해 길 묻는 세 문장에 잇습니다. 다르게 읽은 759곳을 바로잡았습니다. 9,324곳, 목소리 13종, 세 문장으로 음원 363,636개입니다.</desc>
   <style>text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.35px}
     .en {font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:1.15px}
     .ja {font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;letter-spacing:0}
@@ -46,7 +46,7 @@
   <text x="145" y="340" font-size="21" font-weight="600" fill="#7A8594" text-anchor="middle">인천</text>
   <path d="M118 333H172" stroke="#7A8594" stroke-width="1.8" stroke-linecap="round"/>
   <g class="fix"><text x="145" y="382" font-size="24" font-weight="720" fill="#BC002D" text-anchor="middle">니가와에키</text></g>
-  <text x="145" y="416" font-size="15.5" font-weight="540" fill="#4D5968" text-anchor="middle">다르게 읽은 757곳을 바로잡음</text>
+  <text x="145" y="416" font-size="15.5" font-weight="540" fill="#4D5968" text-anchor="middle">다르게 읽은 759곳을 바로잡음</text>
   <path d="M282 331l7 7l-7 7" fill="none" stroke="#A3ACB7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="314" y="221" font-size="16" font-weight="640" fill="#4D5968" text-anchor="start">한 번 녹음하고</text>
   <rect x="314" y="236" width="176" height="204" rx="14" fill="#BC002D"/>
@@ -58,5 +58,5 @@
   <rect x="546" y="306" width="446" height="64" rx="12" fill="#F6F7F9"/><g class="put p2"><rect x="558.5" y="312.9" width="73.7" height="28.9" rx="7" fill="#BC002D"/><text x="595.4" y="334.2" font-size="19" font-weight="700" fill="#FFF" text-anchor="middle" class="ja" xml:lang="ja">仁川駅</text></g><text x="638.5" y="334.2" font-size="19" font-weight="560" fill="#22262D" text-anchor="start" class="ja" xml:lang="ja">へはこっちで合っていますか。</text><text x="558.54" y="360.0" font-size="15" font-weight="540" fill="#4D5968" text-anchor="start">니가와역에 가려면 이쪽이 맞나요?</text>
   <rect x="546" y="376" width="446" height="64" rx="12" fill="#F6F7F9"/><text x="558.54" y="404.2" font-size="19" font-weight="560" fill="#22262D" text-anchor="start" class="ja" xml:lang="ja">これは</text><g class="put p3"><rect x="620.8" y="382.9" width="73.7" height="28.9" rx="7" fill="#BC002D"/><text x="657.6" y="404.2" font-size="19" font-weight="700" fill="#FFF" text-anchor="middle" class="ja" xml:lang="ja">仁川駅</text></g><text x="700.8" y="404.2" font-size="19" font-weight="560" fill="#22262D" text-anchor="start" class="ja" xml:lang="ja">に行きますか。</text><text x="558.54" y="430.0" font-size="15" font-weight="540" fill="#4D5968" text-anchor="start">이거 니가와역에 가나요?</text>
   <rect x="0" y="468" width="1024" height="64" rx="0" fill="#F6F7F9"/>
-  <text x="32" y="506" font-size="18" font-weight="570" fill="#4D5968" text-anchor="start">공항·역·관광지 9,311곳 × 목소리 13종 × 세 문장 = 음원 363,129개</text>
+  <text x="32" y="506" font-size="18" font-weight="570" fill="#4D5968" text-anchor="start">공항·역·관광지 9,324곳 × 목소리 13종 × 세 문장 = 음원 363,636개</text>
 </svg>

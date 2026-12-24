@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="658" viewBox="0 0 400 658" role="img" aria-labelledby="title desc" xml:lang="ko">
   <title id="title">NIHON · 음원 요청 시점을 옮겨 줄인 재생 대기</title>
-  <desc id="desc">기존 구현은 재생 버튼을 눌러야 MP3를 요청했습니다. 최적화한 구현은 회화가 보이거나 MY에서 목소리를 고를 때 음원을 요청하고, 누르면 준비한 오디오로 재생합니다. 버튼을 누른 뒤 재생이 시작되기까지 중앙값은 내 말 325ms에서 11ms, 상대 말 323ms에서 14ms, MY 예문 356ms에서 46ms였습니다. 로컬 Chrome에서 MP3 요청을 300ms 늦추고 각 조건을 다섯 번 측정했습니다.</desc>
+  <desc id="desc">기존 구현은 재생 버튼을 눌러야 음원을 요청했습니다. 최적화한 구현은 회화가 보이거나 MY에서 목소리를 고를 때 음원을 요청하고, 누르면 준비한 오디오로 재생합니다. 버튼을 누른 뒤 재생이 시작되기까지 중앙값은 내 말 325ms에서 11ms, 상대 말 323ms에서 14ms, MY 예문 356ms에서 46ms였습니다. 로컬 Chrome에서 MP3 요청을 300ms 늦추고 각 조건을 다섯 번 측정했습니다.</desc>
   <style>text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.35px}
     .en {font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:1.15px}
     .n {font-family:"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.75px}
@@ -36,7 +36,7 @@
     <path d="M18 56H382" fill="none" stroke="#D5DAE0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="result">
-    <text x="18" y="95" font-size="24" font-weight="720" fill="#22262D" text-anchor="start">MP3 요청을 문장이 뜰 때로</text>
+    <text x="18" y="95" font-size="24" font-weight="720" fill="#22262D" text-anchor="start">음원 요청을 문장이 뜰 때로</text>
     <text x="18" y="126" font-size="24" font-weight="720" fill="#22262D" text-anchor="start">앞당겼습니다</text>
     <text x="18" y="192" font-size="53" font-weight="710" fill="#BC002D" text-anchor="start" class="n">314 ms</text>
     <text x="217" y="169" font-size="17" font-weight="650" fill="#22262D" text-anchor="start">‘두 명이에요.’</text>
@@ -51,7 +51,7 @@
     <path d="M29 306H256" fill="none" stroke="#DADEE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M256 306H348.2" fill="none" stroke="#657080" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="256" cy="306" r="4" fill="#56606D"/>
-    <text x="261" y="295" font-size="13.5" font-weight="590" fill="#4D5968" text-anchor="start">MP3 요청</text>
+    <text x="261" y="295" font-size="13.5" font-weight="590" fill="#4D5968" text-anchor="start">음원 요청</text>
     <path d="M348.2 300l9 6-9 6Z" fill="#22262D" stroke="white" stroke-width="1.1" stroke-linejoin="round"/>
     <text x="369" y="334" font-size="18" font-weight="650" fill="#22262D" text-anchor="end" class="n">325 ms</text>
     <text x="41" y="369" font-size="17" font-weight="640" fill="#BC002D" text-anchor="start">최적화 · 문장이 뜰 때 요청</text>
@@ -59,7 +59,7 @@
     <path d="M29 391H256" fill="none" stroke="#BC002D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="signal" pathLength="100" style="--delay:.4s"/>
     <circle cx="29" cy="391" r="4.8" fill="#BC002D"/>
     <circle cx="29" cy="391" r="10" fill="none" stroke="#BC002D" stroke-width="2" class="focus" style="--delay:0s"/>
-    <text x="29" y="417" font-size="14" font-weight="610" fill="#BC002D" text-anchor="start">MP3 요청</text>
+    <text x="29" y="417" font-size="14" font-weight="610" fill="#BC002D" text-anchor="start">음원 요청</text>
     <path d="M256 391H259.12" fill="none" stroke="#BC002D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M259.12 385l9 6-9 6Z" fill="#BC002D" stroke="white" stroke-width="1.1" stroke-linejoin="round"/>
     <circle cx="263.12" cy="391" r="9" fill="none" stroke="#BC002D" stroke-width="2" class="focus" style="--delay:2.4s"/>

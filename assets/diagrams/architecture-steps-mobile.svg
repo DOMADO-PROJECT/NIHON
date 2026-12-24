@@ -1004,7 +1004,7 @@
               </g>
               <use href="#wave" x="18" y="14" width="26" height="26" color="#22262D"/>
               <text x="55" y="36" class="service-name latin">Cloudflare R2</text>
-              <text x="18" y="65" class="detail">이름까지 녹음한 9,311곳</text>
+              <text x="18" y="65" class="detail">이름까지 녹음한 9,324곳</text>
               <g class="arrive" style="--cue:3.18s">
                 <g class="disappear" style="--cue:4.9s">
                   <text x="18" y="90" textLength="86" class="status">소리 찾는 중</text>
